@@ -79,7 +79,7 @@ export function terraces(city,edgePoint){
   }
  }
  const diagonals=new Set()
- for(const [name,head,tail,level,width] of [['Avenida Naranja',1,1,18.31,9.7],['Alameda Ave',0,0,18.31,8.1]]){
+ for(const [name,head,tail,level,width] of [['아베니다 나란하',1,1,18.31,9.7],['알라메다 애비뉴',0,0,18.31,8.1]]){
   const legs=edges.filter(e=>e.name===name&&e.precinct==='terraces').slice(head,tail?-tail:undefined)
   const points=[],edgeIds=[],anchors=[]
   for(const e of legs){

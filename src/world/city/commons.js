@@ -169,7 +169,7 @@ export function commons(game,city,kit,art,add,light,pole){
     pole(...centre,2.56,.436,'plaza art')
    }
    const vacant=!sculpture&&!e.trees.some(t=>t.offset===0&&abs(t.d-b.d)<6.85)
-   if(vacant&&(major||i%3===1)&&(!major||e.name!=='Alameda Ave'&&e.name!=='Avenida Naranja')){
+   if(vacant&&(major||i%3===1)&&(!major||e.name!=='알라메다 애비뉴'&&e.name!=='아베니다 나란하')){
     // Keep the crown off the stall roofs and the bike path. The market
     // cultivar has a higher branch line and a narrow, upright canopy.
     const base=f(.02*L,.17,market?-.654:z),species=major&&!market&&i%2?'tree0':'tree2'

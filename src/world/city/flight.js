@@ -295,7 +295,7 @@ function overlay(game,city){
   if(lines){lines.visible=!!on;key.style.display=on?'flex':'none'}
  }
  game.events.on('ready',()=>air.showDebug(new URLSearchParams(location.search).get('airdebug')==='1'))
- game.debug.addToggle('Air corridors',()=>air.showDebug(!lines?.visible))
+ game.debug.addToggle('항공 회랑',()=>air.showDebug(!lines?.visible))
 }
 export function flight(game,city){
  landings(game,city)

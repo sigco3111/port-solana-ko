@@ -2,12 +2,12 @@
 // Keep them and add the sovereign precinct containing each address.
 const {abs,min,max,hypot,atan2}=Math
 const extents=[
- ['heritage','Heritage Quarter',790,-1520,1268,1520],['lumen','Lumen Bay',482,-1550,852,1550],
- ['spires','The Spires',0,-760,550,125],['core','Core Precinct',-45,125,550,1060],
- ['terraces','The Terraces',-666,-760,0,125],['holo_arts','Holo Arts District',-666,125,-45,1060],
- ['orbital_port','Orbital Port',-666,-1500,550,-760],['groves','The Groves',-1510,-1500,-734,1380],
- ['spine','Maglev Spine',-734,-1440,-666,1330],['wild','The Wild',-1600,1380,550,1600],
- ['ocean','Pelagic Expanse',1260,-1600,1600,1600]]
+ ['heritage','헤리티지 구역',790,-1520,1268,1520],['lumen','루멘 베이',482,-1550,852,1550],
+ ['spires','스파이어',0,-760,550,125],['core','코어 구역',-45,125,550,1060],
+ ['terraces','테라스',-666,-760,0,125],['holo_arts','홀로 아츠 구역',-666,125,-45,1060],
+ ['orbital_port','궤도 항구',-666,-1500,550,-760],['groves','그로브',-1510,-1500,-734,1380],
+ ['spine','마그레브 스파인',-734,-1440,-666,1330],['wild','와일드',-1600,1380,550,1600],
+ ['ocean','펠라직 바다',1260,-1600,1600,1600]]
 export function precincts(city,keyWest){
  const {shoreX,bayShore}=city
  city.districtAt=(x,z)=>{
@@ -65,14 +65,14 @@ export function precincts(city,keyWest){
  city.platforms=[[-912,662,53,13],[-821,766,34,8],[-661,672,45,18],[-354,732,47,12],[-176,663,32,8],
   [267,706,45,10],[383,642,39,8],[464,744,49,16],[857,673,52,11],[996,746,55,19],[1118,661,42,12]]
   .map(([z,x,radius,y],id)=>({id,x,y,z,radius,position:[x,y,z]}))
- const newNames={beach_drive:'Heritage Promenade',beach_club:'Archive Pavilion',downtown:'The Spires',las_palmas:'The Terraces',
-  midtown:'Holo Arts District',stadium:'Meridian Core',port:'Orbital Port',cruise:'Skyliner Pier',suburb:'The Groves',
-  highway:'Maglev Spine',north_causeway:'North Lumen Ribbon',south_causeway:'South Lumen Ribbon',wetland:'The Wild',police_station:'Warden Precinct'}
+ const newNames={beach_drive:'헤리티지 산책로',beach_club:'기록관 파빌리온',downtown:'스파이어',las_palmas:'테라스',
+  midtown:'홀로 아츠 구역',stadium:'메리디안 코어',port:'궤도 항구',cruise:'스카이라이너 부두',suburb:'그로브',
+  highway:'마그레브 스파인',north_causeway:'북 루멘 리본',south_causeway:'남 루멘 리본',wetland:'와일드',police_station:'감시병 관할서'}
  for(const l of city.landmarks)if(newNames[l.id])l.name=newNames[l.id]
- city.landmarks.push({id:'core',name:'Meridian Core',x:108,z:583},{id:'lumen',name:'Lumen Bay',x:706,z:267})
+ city.landmarks.push({id:'core',name:'메리디안 코어',x:108,z:583},{id:'lumen',name:'루멘 베이',x:706,z:267})
  city.maglev=[]
- for(const [id,name] of ['Maglev Spine','North Lumen Ribbon','South Lumen Ribbon','Core Branch'].entries()){
-  const links=city.roads.edges.filter(e=>id===0?e.name==='Route 9':id===3?e.name==='Centro Spur':e.kind==='causeway'&&e.points[0][2]===(id===1?-500:700))
+ for(const [id,name] of ['마그레브 스파인','북 루멘 리본','남 루멘 리본','코어 지선'].entries()){
+  const links=city.roads.edges.filter(e=>id===0?e.name==='9번 국도':id===3?e.name==='센트로 지선':e.kind==='causeway'&&e.points[0][2]===(id===1?-500:700))
   const points=links.flatMap((e,j)=>e.points.slice(j?1:0).map(([x,y,z])=>[x,y+.29,z]))
   const lengths=[0]
   for(let i=1;i<points.length;i++)lengths.push(lengths.at(-1)+hypot(...points[i].map((x,k)=>x-points[i-1][k])))

@@ -10,7 +10,7 @@ export function subdivide(lots,edges,stream){
   const at=(u,v)=>[x-nz*u-nx*v,z+nx*u-nz*v]
   const street=edges[edge],local=street.kind==='street'
   const core=l.district==='las_palmas'&&z> -760||l.district==='midtown'||l.district==='downtown'
-  const main=street.kind==='avenue'||street.name==='Kiln Arts Walk'
+  const main=street.kind==='avenue'||street.name==='킬른 아츠 워크'
   const market=l.district==='las_palmas'&&z> -760
   const original=l.zoning
   const shop=original==='shop',home=original==='house',flat=original==='apartment'

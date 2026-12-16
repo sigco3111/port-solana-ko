@@ -8,7 +8,7 @@ export function publicWays(city,at){
  for(const e of roads.edges){
   if(e.precinct!=='terraces'||e.elevated||e.portal||!['street','avenue'].includes(e.kind))continue
   const broad=e.kind==='avenue',lo=e.start,hi=e.length-e.end,L=hi-lo
-  const market=broad&&(e.name==='Calle Marisol'||e.name==='Coral Gate Blvd'&&e.id>=253&&e.id<=257)
+  const market=broad&&(e.name==='카예 마리솔'||e.name==='코럴 게이트 대로'&&e.id>=253&&e.id<=257)
   const kind=e.surfaceType=market?'market':e.id%5===3?'plaza':broad?'promenade':'greenway'
   const offset=broad?-3.3:0,width=3.15,speedLimit=market?4:broad?6:4.8
   const start=lo+(lo?3.25:0),end=hi-(e.end?3.25:0)

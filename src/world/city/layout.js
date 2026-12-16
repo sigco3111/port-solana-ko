@@ -15,23 +15,23 @@ export const mix = (a,b,t) => a+(b-a)*t
 const {sin,cos,PI,hypot,abs} = Math
 const rect = (x,z,X,Z) => [[x,z],[X,z],[X,Z],[x,Z]]
 const keyRows = [-1440,-1300,-1170,-1040,-910,-780,-640,-500,-350,-205,-65,65,190,320,445,575,700,830,960,1090,1220,1350,1450]
-const names = ['Kestrel','Cutter','Estuary','Marlin','Tern','Harbor','Pelican','Amaranth','Coral Gate','Canopy','Flagleria','Marisol','Citrine','Poinsettia','Lagoon','Lark','Grove','Sundial','Sunray','Sabal','Conch','Lorikeet','Faraday','Indigo']
+const names = ['케스트렐','커터','에스추어리','말린','턴','하버','펠리컨','아마란스','코럴 게이트','캐노피','플래글러리아','마리솔','시트린','포인세티아','라군','락','그로브','선다이얼','선레이','사발','콘크','로리킷','패러데이','인디고']
 const heights = {highrise:[60,195],midrise:[15,42],deco_hotel:[11,25],shop:[4.5,9],apartment:[7,16],house:[4,8],mansion:[6,11],warehouse:[7,14],garage:[9,18],gas_station:[5,7],landmark:[24,46],beach_club:[4,9],marina:[4,9],container_yard:[6,15]}
 const districts = [
- ['deco_beach','Solana Key',850,-1520,1260,1530],['downtown','Centro',0,-760,550,125],
- ['las_palmas','Las Palmas',-670,-760,0,250],['midtown','Midtown Arts',-670,250,550,1080],
- ['port','Solana Docks',-315,-1550,550,-760],['suburb','Coral Gardens',-1510,-1530,-746,1350],
- ['wetland','Glades Edge',-1600,1350,-740,1600],['bay','Coral Bay',550,-1600,850,1600],
- ['ocean','Atlantic',1260,-1600,1600,1600],['highway','Route 9',-745,-1440,-670,1330]
+ ['deco_beach','솔라나 키',850,-1520,1260,1530],['downtown','센트로',0,-760,550,125],
+ ['las_palmas','라스 팔마스',-670,-760,0,250],['midtown','미드타운 아츠',-670,250,550,1080],
+ ['port','솔라나 독스',-315,-1550,550,-760],['suburb','코럴 가든스',-1510,-1530,-746,1350],
+ ['wetland','글레이즈 에지',-1600,1350,-740,1600],['bay','코럴 베이',550,-1600,850,1600],
+ ['ocean','애틀랜틱',1260,-1600,1600,1600],['highway','9번 국도',-745,-1440,-670,1330]
 ]
 const landmarks = [
- ['beach_drive','Seabreeze Avenue',1089.5,0],['beach_sand','Starling Beach',1192,46],['beach_club','Sandpiper Club',1119,376],
- ['downtown','Centro',213,-250],['marina','Blue Heron Marina',468,-102],['las_palmas','Calle Marisol',-324,-125],
- ['midtown','Kiln Arts Walk',-105,470],['stadium','Sunray Bowl',108,583],['port','Solana Docks',315,-1000],
- ['cruise','Cutter Quay',493,-1260],['suburb','Coral Gardens',-1145,0],['highway','Route 9',-700,0],
- ['north_causeway','Coral Gate Causeway',700,-500],['south_causeway','Sunray Causeway',700,700],
- ['island','Egret Isle',703,65],['police_station','Centro Precinct',15,-346],['hospital','Palmas General',-200,-270],
- ['wetland','Glades Edge',-1430,1460]
+ ['beach_drive','시브리즈 애비뉴',1089.5,0],['beach_sand','스탈링 비치',1192,46],['beach_club','샌드파이퍼 클럽',1119,376],
+ ['downtown','센트로',213,-250],['marina','블루 헤론 마리나',468,-102],['las_palmas','카예 마리솔',-324,-125],
+ ['midtown','킬른 아츠 워크',-105,470],['stadium','선레이 볼',108,583],['port','솔라나 독스',315,-1000],
+ ['cruise','커터 키',493,-1260],['suburb','코럴 가든스',-1145,0],['highway','9번 국도',-700,0],
+ ['north_causeway','코럴 게이트 코즈웨이',700,-500],['south_causeway','선레이 코즈웨이',700,700],
+ ['island','에그렛 아일',703,65],['police_station','센트로 관할서',15,-346],['hospital','팔마스 종합병원',-200,-270],
+ ['wetland','글레이즈 에지',-1430,1460]
 ]
 export function randomStream(seed) {
  let a=seed|0
@@ -147,10 +147,10 @@ export function generateLayout(seed=1) {
  }
  // Seabreeze and the three inland streets follow the key, with block-by-block bearings.
  const sx=[881,967,1040,1100],key=keyRows.map(z=>sx.map(x=>junction(x+drift(z)+(x===881?keyOffset(z)*.87:0),z)))
- const beachNames=['Tarpon Terrace','Pelican Way','Shell Lane','Seabreeze Ave']
+ const beachNames=['타폰 테라스','펠리컨 웨이','셸 레인','시브리즈 애비뉴']
  for(let j=0;j<keyRows.length;j++){
   const z=keyRows[j],row=key[j],next=key[j+1],cross=z===-500||z===700
-  for(let i=0;i<3;i++) street(row[i],row[i+1],cross?(z<0?'Coral Gate':'Sunray')+' Blvd':names[j]+' St',cross?'avenue':'street',{park:false})
+  for(let i=0;i<3;i++) street(row[i],row[i+1],cross?(z<0?'코럴 게이트':'선레이')+' 대로':names[j]+' 길',cross?'avenue':'street',{park:false})
   if(!next) continue
   for(let i=0;i<4;i++) {
    const e=street(row[i],next[i],beachNames[i],['street','avenue','alley','beach_drive'][i],{median:i===1})
@@ -168,8 +168,8 @@ export function generateLayout(seed=1) {
   }
  }
  const isleEnd=junction(653,65),isleGate=junction(761,65)
- const islandRoad=street(isleEnd,isleGate,'Egret Isle','street',{park:false})
- street(isleGate,key[keyRows.indexOf(65)][0],'Egret Isle','street',{bridge:true,park:false})
+ const islandRoad=street(isleEnd,isleGate,'에그렛 아일','street',{park:false})
+ street(isleGate,key[keyRows.indexOf(65)][0],'에그렛 아일','street',{bridge:true,park:false})
  for(const side of ['left','right']) band(islandRoad,side,'mansion',70,'deco_beach',9,101,45)
  const {routeNodes,ramps,bays,rail}=streetscape({junction,street,lot})
  // Trestle approach rising to a navigation channel. Zero grade at both ends.
@@ -179,19 +179,19 @@ export function generateLayout(seed=1) {
  for(const z of [-500,700]){
   const a=bays[z<0?0:1],b=key[keyRows.indexOf(z)][0]
   const points=profile(a,b,64,t=>[mix(a.x,b.x,t),PAVE+13.5*sin(PI*clamp((t-.07)/.86))**2,z])
-  street(a,b,(z===-500?'Coral Gate':'Sunray')+' Causeway','causeway',{points})
+  street(a,b,(z===-500?'코럴 게이트':'선레이')+' 코즈웨이','causeway',{points})
  }
  // Route 9. The two directional arcs are tangent to the viaducts at their ends.
  const h=11.2,main=[routeNodes[0],...[-1220,-690,25,385,1110].map(z=>junction(-700,z,h)),routeNodes[1]]
  const smooth=t=>.5-.5*cos(PI*t)
- function viaduct(a,b,name='Route 9',kind='highway'){
+ function viaduct(a,b,name='9번 국도',kind='highway'){
   const points=profile(a,b,Math.max(2,Math.ceil(hypot(b.x-a.x,b.z-a.z)/12)),t=>[mix(a.x,b.x,t),mix(a.y,b.y,smooth(a.x===0?t**1.35:t)),mix(a.z,b.z,t)])
   return street(a,b,name,kind,{points})
  }
  for(let i=1;i<main.length;i++)viaduct(main[i-1],main[i])
  const split=junction(-515,200,h),descent=junction(0,200,h)
- viaduct(split,descent,'Centro Spur')
- viaduct(descent,junction(213,200),'Centro Spur')
+ viaduct(split,descent,'센트로 지선')
+ viaduct(descent,junction(213,200),'센트로 지선')
  for(const k of [3,4]) {
   const a=main[k],b=split
   // Two right-hand directional carriageways. Use a shared logical node for
@@ -201,7 +201,7 @@ export function generateLayout(seed=1) {
    t=>[mix(b.x,a.x+4.05,cos(t*PI*.5)),h,mix(a.z,b.z+(north?-4.65:4.65),sin(t*PI*.5))])
   points[1][0]=points[0][0]
   points.at(-2)[2]=points.at(-1)[2]
-  street(a,b,'Centro Connector','ramp',{points,fwd:north?0:2,back:north?2:0})
+  street(a,b,'센트로 연결로','ramp',{points,fwd:north?0:2,back:north?2:0})
  }
  for(const [k,z] of [[2,-500],[5,950]]){
   // Paired local access ramps, one at each outer end of the interchange.
@@ -210,7 +210,7 @@ export function generateLayout(seed=1) {
    -700-4.05*(1-smooth(t))-22.3*sin(t*PI)**2,
    mix(h,PAVE,smooth(clamp((t-.26)/.67))),mix(a.z,z,t)])
   points[1][0]=points[0][0]
-  street(a,b,'Route 9 Access','ramp',{points,fwd:k===2?2:0,back:k===2?0:2})
+  street(a,b,'9번 국도 진입로','ramp',{points,fwd:k===2?2:0,back:k===2?0:2})
  }
  const geo=geography()
  parcels({nodes,edges,lots,rail,water:geo.water,lot,edgePoint,random,pick})

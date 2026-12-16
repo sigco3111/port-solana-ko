@@ -17,18 +17,18 @@ export default {
   city.stats={layoutMs:performance.now()-start,baseTriangles:0}
   city.group=new THREE.Group();city.group.name='Port Solana · public works';game.scene.add(city.group)
   const step=async (fraction,label)=>{game.loading.progress('city',fraction,label);await game.yieldFrame()}
-  await step(.08,'Lumen Bay')
+  await step(.08,'루멘 베이')
   const base=batches(game,city,palette(game))
   terrain(game,city,base.add)
-  await step(.29,'Seabreeze Avenue')
+  await step(.29,'시브리즈 애비뉴')
   streets(game,city,base.add)
-  await step(.57,'Maglev Spine')
+  await step(.57,'마그레브 스파인')
   structures(game,city,base.add)
-  await step(.68,'Street lighting')
+  await step(.68,'가로등 설치 중')
   city.refresh=furnish(game,city,base.add)
   nursery(city)
   residents(game,city)
-  await step(.8,'Street furniture')
+  await step(.8,'거리 시설물 설치 중')
   base.flush()
   flight(game,city)
   game.debug.addShot('terraces_garden150',{pos:[-379,150,-163],target:[-312,3,-364],time:17.63})
@@ -70,7 +70,7 @@ export default {
   game.debug.addShot('west_levee',{pos:[-1215,118,1221],target:[-1519,2,878],time:16.5})
   game.debug.addShot('bay_fringe',{pos:[748,86,378],target:[507,3,212],time:16.2})
   city.stats.geometryMs=performance.now()-start-city.stats.layoutMs
-  game.loading.progress('city',1,'Port Solana')
+  game.loading.progress('city',1,'포트 솔라나')
  },
  update(dt,game){
   game.city.advanceWalkers?.()

@@ -37,6 +37,12 @@ export function guides(){
  for(const [k,v] of Object.entries(alphabet))paths[k]=new Path2D(v)
  const width=k=>k==='I'?0:k==='1'?2:k===' '?4:8
  function type(text,x,y,h,w,color=white){
+  // Korean edition: the stroke alphabet covers A-Z0-9 only. Render other
+  // scripts with a real font in the same centred box.
+  if([...text].some(c=>!paths[c]&&c!==' ')){
+   g.save();g.fillStyle=color;g.font='bold '+(h*1.02)+'px "Noto Sans KR",Arial,sans-serif'
+   g.textAlign='center';g.textBaseline='middle';g.fillText(text,x,y,w);g.restore();return
+  }
   const units=[...text].reduce((s,k)=>s+width(k)+4,-4)
   g.save();g.translate(x-min(w,h*units/12)*.5,y-h*.5)
   g.scale(min(h/12,w/units),h/12)
@@ -54,12 +60,12 @@ export function guides(){
   g.fill(new Path2D('M-12 48V-8H-40L0-54 40-8H12V48Z'));g.restore()
  }
  const routes=[
-  ['9','NORTH','NORTH QUAY','CENTRO','SOLANA KEY','14A'],
-  ['9','SOUTH','SUNRAY BAY','CORAL GATE','BLVD','15B'],
-  ['6','EAST','SOLANA KEY','AURORA','AVENUE','3A'],
-  ['6','WEST','LAS PALMAS','NORTH','QUAY','3B'],
-  ['9','NORTH','NORTH QUAY','KESTREL','BLVD','16A'],
-  ['9','SOUTH','SUNRAY BAY','INDIGO','BLVD','12B']
+  ['9','북','노스 키','센트로','솔라나 키','14A'],
+  ['9','남','선레이 베이','코럴 게이트','대로','15B'],
+  ['6','동','솔라나 키','오로라','애비뉴','3A'],
+  ['6','서','라스 팔마스','노스','키','3B'],
+  ['9','북','노스 키','케스트렐','대로','16A'],
+  ['9','남','선레이 베이','인디고','대로','12B']
  ]
  let distance=0
  for(const [number,dir,target,top,base,exit] of routes){
@@ -74,7 +80,7 @@ export function guides(){
   panel(896,768)
   type(top,1211,100,85,529);type(base,1211,232,83,531)
   g.fillStyle=amber;g.fillRect(915,301,730,64)
-  type('EXIT ONLY',1280,334,40,449,'#151919')
+  type('출구 전용',1280,334,40,449,'#151919')
   arrow(1541,169,Math.PI*.24)
   panel(1664,384,116)
   type('EXIT '+exit,1856,58,52,309)

@@ -58,7 +58,7 @@ export function appendMargins(city,junction,street){
  const stations=[-1303,-1055,-565,-295,-62.5,415,625,887.5,1183,1398]
  const bridge=[-1055,-565,-62.5,415,887.5]
  const links=new Set([-1303,-295,625])
- const path=(a,b,points,opts={})=>street(a,b,'Rookery Levee Rd','service',
+ const path=(a,b,points,opts={})=>street(a,b,'루커리 둑길','service',
   {points,walk:1.22,levee:true,park:false,...opts})
  let previous
  for(const t of stations)for(const z of bridge.includes(t)?[t-30,t+30]:[t]){

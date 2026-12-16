@@ -117,8 +117,8 @@ export function parcels({nodes,edges,lots,rail,water,lot,edgePoint,random,pick})
  // behind the shopfronts take the secondary addresses in the market.
  function priority(e){
   const a=nodes[e.from],b=nodes[e.to]
-  if(e.name==='Aurora Ave')return 0
-  if(e.name==='Calle Marisol'||e.name==='Kiln Arts Walk')return 1
+  if(e.name==='오로라 애비뉴')return 0
+  if(e.name==='카예 마리솔'||e.name==='킬른 아츠 워크')return 1
   if(e.suburb)return 3
   if(e.kind==='avenue')return 2
   return abs(a.x-b.x)<abs(a.z-b.z)?4:5
@@ -138,10 +138,10 @@ export function parcels({nodes,edges,lots,rail,water,lot,edgePoint,random,pick})
     fit(e,side,'suburb',21.5,36,style)
    }else if(x< -665)continue
    else if(z>=125){
-    if(e.name==='Bayfront Blvd'&&s<0)fit(e,side,'midtown',82,80,['park','plaza','park','midrise'])
-    else fit(e,side,'midtown',e.name==='Kiln Arts Walk'?42:58,vertical?74:64,industries)
+    if(e.name==='베이프런트 대로'&&s<0)fit(e,side,'midtown',82,80,['park','plaza','park','midrise'])
+    else fit(e,side,'midtown',e.name==='킬른 아츠 워크'?42:58,vertical?74:64,industries)
    }else if(x>0){
-    if(e.name==='Bayfront Blvd'&&s<0)fit(e,side,'downtown',94,91,['park','park','plaza'])
+    if(e.name==='베이프런트 대로'&&s<0)fit(e,side,'downtown',94,91,['park','park','plaza'])
     else fit(e,side,'downtown',62,84,centre)
    }else if(z< -760)fit(e,side,'las_palmas',46,67,industries)
    else {

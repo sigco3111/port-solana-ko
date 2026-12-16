@@ -112,12 +112,13 @@ export function fixtures(game,city){
  paint.beginPath();paint.moveTo(199,26);paint.lineTo(199,165);paint.stroke()
  paint.fillStyle='#fff1d4';paint.textBaseline='middle';paint.textAlign='center'
  paint.font='500 102px Arial';paint.letterSpacing='8px'
- paint.fillText('HERITAGE QUARTER',851,86,1184)
+ paint.fillText('헤리티지 구역',851,86,1184)
  paint.fillStyle='#a4cdc8';paint.letterSpacing='12px'
- paint.font='600 24px Arial';paint.fillText('MUSEUM   OF   THE   BEFORE      /      ARRIVALS',862,155,1184)
+ paint.font='600 24px Arial';paint.fillText('이전 시대 박물관      /      도착',862,155,1184)
  paint.restore()
  merchants(paint)
  atlas.colorSpace=T.SRGBColorSpace;atlas.anisotropy=8
+ const disp={PAY:'결제','NO PARKING':'주차 금지',STOP:'정지',YIELD:'양보',ACCESS:'출입',DAILY:'데일리','Beach Access':'해변 출입','Starling Beach':'스탈링 비치','AUTO MARKET':'오토 마켓','*SOLEIL':'*솔레이유','*CORAL':'*코럴'}
  function sign(label){
   if(labels.has(label))return labels.get(label)
   const i=labels.size;labels.set(label,i)
@@ -137,15 +138,15 @@ export function fixtures(game,city){
    paint.fillRect(0,0,512,96)
    paint.fillStyle=i%2?'#e89d69':'#d88071';paint.beginPath();paint.ellipse(255,38,183,29,0,0,Math.PI*2);paint.fill()
    paint.fillStyle='#f4ddba';paint.font='italic bold 19px Arial'
-   paint.save();paint.translate(256,39);paint.scale(4,1);paint.fillText(label.slice(1),0,0,106);paint.restore()
+   paint.save();paint.translate(256,39);paint.scale(4,1);paint.fillText((disp[label]||label).slice(1),0,0,106);paint.restore()
    paint.fillStyle='#d3ebdb';paint.fillRect(0,65,512,2);paint.fillRect(0,71,512,1)
-   paint.font='bold 10px Arial';paint.save();paint.translate(256,83);paint.scale(5,1);paint.fillText('SOLANA KEY',0,0);paint.restore()
+   paint.font='bold 10px Arial';paint.save();paint.translate(256,83);paint.scale(5,1);paint.fillText('솔라나 키',0,0);paint.restore()
   }else if(['25','35','45'].includes(label)){
-   paint.save();paint.scale(4.5,1);paint.font='bold 18px Arial';paint.fillText('SPEED LIMIT',57,21,94)
+   paint.save();paint.scale(4.5,1);paint.font='bold 18px Arial';paint.fillText('제한 속도',57,21,94)
    paint.font='bold 56px Arial';paint.fillText(label,57,62);paint.restore()
   }else{
-   if(narrow){paint.translate(256,48);paint.scale(2,1);paint.fillText(label,0,3,225)}
-   else paint.fillText(label,256,50,466)
+   if(narrow){paint.translate(256,48);paint.scale(2,1);paint.fillText(disp[label]||label,0,3,225)}
+   else paint.fillText(disp[label]||label,256,50,466)
   }
   paint.restore()
   return i

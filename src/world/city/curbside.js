@@ -118,11 +118,11 @@ export function regulation(g,label){
   g.save();if(left){g.translate(512,0);g.scale(-1,1)}
   g.fillStyle=white
   g.fill(new Path2D('M20 19H384V5L498 48 384 91V77H20Z'));g.restore()
-  text('ONE WAY',left?304:208,50,42,339)
+  text('일방통행',left?304:208,50,42,339)
  }else if(label==='TRANSIT'){
   rect(0,0,512,55,blue)
   rect(0,55,512,6,'#ef8546')
-  text('SOL',256,17,31,392,white);text('TRANSIT',256,43,20,415,white);text('BUS STOP',256,79,21,448,blue)
+  text('SOL',256,17,31,392,white);text('교통',256,43,20,415,white);text('버스 정류장',256,79,21,448,blue)
  }else if(label==='CROSSING'){
   rect(0,0,512,96,'#f9b821')
   g.save();g.translate(256,48);g.scale(5.33,1);g.rotate(Math.PI*.25)
@@ -131,12 +131,12 @@ export function regulation(g,label){
   g.stroke(new Path2D('M3-17L-2 5 -15 25M-1 4L18 24M-16 3L-12 -9 3 -17 9 -3 17 3M-27 33H28'))
   g.restore()
  }else if(label==='NO PARKING'||label==='LOADING'){
-  text(label==='LOADING'?'LOADING':'NO',256,15,22,432,red)
-  text(label==='LOADING'?'ZONE':'PARKING',256,39,21,425,red)
-  text(label==='LOADING'?'15 MIN':'ANY TIME',256,64,16,429,red)
+  text(label==='LOADING'?'하역':'주차',256,15,22,432,red)
+  text(label==='LOADING'?'구역':'금지',256,39,21,425,red)
+  text(label==='LOADING'?'15분':'상시',256,64,16,429,red)
   g.fillStyle=red;g.fill(new Path2D('M71 83L177 74V80H344V74L445 83 344 92V86H177V92Z'))
  }else if(label==='VOLTAGE'){
-  rect(0,0,512,96,'#ebb525');text('DANGER',256,49,56,481)
+  rect(0,0,512,96,'#ebb525');text('위험',256,49,56,481)
  }
 }
 
