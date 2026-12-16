@@ -72,7 +72,7 @@ async function boot(){
   const failure=await warming;if(failure)throw failure;
   checkpoint('prewarm');loading.progress('Ready',1);
   g.events.emit('ready',g);
-  g.debug.addToggle('Free camera',()=>g.debug.freecam=!g.debug.freecam);
+  g.debug.addToggle('자유 카메라',()=>g.debug.freecam=!g.debug.freecam);
   let last=performance.now();
   function tick(stage,dt){
     for(const m of g.modules){
