@@ -55,6 +55,6 @@ export function styleArrival(){
   <g fill="#ffca8e">${Array.from({length:65},(_,i)=>'<rect x="'+(934+Math.sin(i*24)*66+i*.6)+'" y="'+(488+i*2.22)+'" height="1.7" width="'+(18+Math.abs(Math.sin(i*77))*134)+'"/>').join('')}</g>
   <g fill="#142f40">${palm(1316,320,1.5)}${palm(1115,520,.55)}<path d="M0 568l380-47 485 112 575-139v329H0Z"/></g>
   <g fill="#091f2e">${palm(1420,170,2.1)}${palm(184,379,1.42)}${palm(326,492,.65)}<path d="M0 501l456 103 386 50 598-116v300H0Z"/></g></svg>`);
-  root.insertAdjacentHTML('beforeend','<small class="ps-latitude">Meridian &nbsp; / &nbsp; Planetary link</small>');
+  root.insertAdjacentHTML('beforeend','<small class="ps-latitude">Meridian &nbsp; / &nbsp; 행성 연결</small>');
 }
 if(typeof document!=='undefined')styleArrival();

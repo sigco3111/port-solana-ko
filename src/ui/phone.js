@@ -1,12 +1,12 @@
 import {icon,wallpaper,handsetCSS} from './handset.js';
 import {district,player} from './atlas.js';
 
-const apps=[['contacts','Contacts','#a6d6ff'],['messages','Messages','#91f1c9'],['camera','Camera','#ffe2a2'],['map','Map','#ffa894']];
+const apps=[['contacts','연락처','#a6d6ff'],['messages','메시지','#91f1c9'],['camera','카메라','#ffe2a2'],['map','지도','#ffa894']];
 const people=[
-  {name:'Alba',role:'Memory archivist',color:'#f4ba98',place:'beach_drive',note:'The field is down over the old hotel. You can touch the stone for the first time in eight thousand years.',reply:'I’ll meet you outside.',answer:'I’ll be by the front steps.'},
-  {name:'Nico',role:'Orbital traffic AI',color:'#91d9d4',place:'marina',note:'The skyliner is leaving in one hour. Meet me at the mooring deck.',reply:'Which deck?',answer:'North platform, above the waterline.'},
-  {name:'Luz',role:'Pirate broadcaster',color:'#dbbcff',place:'las_palmas',note:'Every channel is quiet except mine. I think Meridian likes the sound of a borrowed guitar.',reply:'What frequency?',answer:'Moss Radio, channel 04. We go live at moonrise.'},
-  {name:'Ren',role:'Light sculptor',color:'#e8d68f',place:'midtown',note:'Fresh ink on the studio walls. Come see the new prints before I hang them.',reply:'Save me a print.',answer:'The sunset one is yours.'}
+  {name:'알바',role:'기억 기록관',color:'#f4ba98',place:'beach_drive',note:'옛 호텔 위의 장벽이 내려갔어요. 팔천 년 만에 처음으로 돌을 만질 수 있어요.',reply:'밖에서 만나요.',answer:'정문 계단 앞에 있을게요.'},
+  {name:'니코',role:'궤도 교통 AI',color:'#91d9d4',place:'marina',note:'스카이라이너가 한 시간 뒤에 출발해요. 계류 갑판에서 만나요.',reply:'어느 갑판이요?',answer:'북쪽 플랫폼, 수면 위로요.'},
+  {name:'루즈',role:'해적 방송인',color:'#dbbcff',place:'las_palmas',note:'제 채널 빼고 전부 조용해요. 메리디안이 빌린 기타 소리를 좋아하나 봐요.',reply:'주파수가 뭐예요?',answer:'모스 라디오, 04채널. 달이 뜨면 생방송이에요.'},
+  {name:'렌',role:'빛 조각가',color:'#e8d68f',place:'midtown',note:'작업실 벽에 새 잉크를 올렸어요. 걸기 전에 새 판화들 보러 오세요.',reply:'한 장 남겨 주세요.',answer:'노을 그림은 당신 거예요.'}
 ];
 const clock=h=>String(Math.floor(h)%24).padStart(2,'0')+':'+String(Math.floor(h*60)%60).padStart(2,'0');
 const safe=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -14,13 +14,13 @@ const glyph=(cmd,label)=>'<button data-act="'+cmd+'" aria-label="'+label+'">'+ic
 export function handset(root,game,actions) {
   const cover=document.createElement('section');
   cover.hidden=true;cover.className='ps-screen ph-cover';
-  cover.innerHTML=`<style>${handsetCSS}</style><div class="ph-case" role="dialog" aria-modal="true" aria-label="Neural link">
+  cover.innerHTML=`<style>${handsetCSS}</style><div class="ph-case" role="dialog" aria-modal="true" aria-label="뉴럴 링크">
   <div class="ph-display">${wallpaper}
   <div class="ph-status"><span></span><svg viewBox="0 0 60 15" fill="currentColor">
   <path d="M0 13V9h3v4zM5 13V7h3v6zM10 13V4h3v9zM15 13V1h3v12zM57 5h2v5h-2z"/>
   <rect x="29" y="2" width="26" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="31" y="4" width="19" height="7" rx="1.5"/></svg></div>
-  <div class="ph-screen"></div><button data-act="home" aria-label="Home" class="ph-homebar"></button></div>
-  <div class="ph-key"><kbd>I</kbd> &nbsp; Close &nbsp; · &nbsp; <kbd>Esc</kbd> &nbsp; Back</div></div>`;
+  <div class="ph-screen"></div><button data-act="home" aria-label="홈" class="ph-homebar"></button></div>
+  <div class="ph-key"><kbd>I</kbd> &nbsp; 닫기 &nbsp; · &nbsp; <kbd>Esc</kbd> &nbsp; 뒤로</div></div>`;
   root.append(cover);
   const screen=cover.querySelector('.ph-screen'),wall=cover.querySelector('.ph-land'),status=cover.querySelector('.ph-status span');
   const contacts=people.map((o,i)=>({...o,read:i>1,thread:[{text:o.note}],time:null}));
@@ -36,7 +36,7 @@ export function handset(root,game,actions) {
     if(job?.opening)addMessage(contacts[0],job.opening.split('/').at(-1).trim());
   });
   game.events.on('mission:complete',job=>{
-    if(job?.title)addMessage(contacts[0],job.title+' is in the bag. Thank you, Inés.');
+    if(job?.title)addMessage(contacts[0],job.title+' 완료했어요. 고마워요, 이네스.');
   });
   function contactRow(c,i,mode){
     const label=mode==='contacts'?c.role:c.thread.at(-1).text;
@@ -47,7 +47,7 @@ export function handset(root,game,actions) {
   function place(i) {
     if(i===0){
       const job=game.gameplay?.missions,marker=job?.current?.target||job?.markers?.[0];
-      if(marker&&Number.isFinite(marker.x))return {...marker,name:job.current?.title||marker.title||'Meet Alba'};
+      if(marker&&Number.isFinite(marker.x))return {...marker,name:job.current?.title||marker.title||'알바 만나기'};
     }
     return game.city?.landmarks?.find(m=>m.id===contacts[i].place);
   }
@@ -56,23 +56,23 @@ export function handset(root,game,actions) {
     const h=game.time.hours,home=mode==='home',c=contacts[index];
     contacts.forEach((o,i)=>{if(o.time===null)o.time=clock((24+h-[.04,.25,.82,2.08][i])%24)});
     wall.toggleAttribute('hidden',!home);screen.classList.toggle('ph-home',home);
-    status.textContent=home?'NEURAL LINK':time();
+    status.textContent=home?'뉴럴 링크':time();
     if(home){
       const weather=game.env?.weather||game.params.weather||'clear';
       const weatherIcon=['rain','storm'].includes(weather)?'rain':weather==='clear'?h>19||h<6?'moon':'sun':'cloud';
       const first=Math.max(0,contacts.findIndex(o=>!o.read));
-      screen.innerHTML=`<div class="ph-time">${time()}</div><div class="ph-place">${icon(weatherIcon)} ${safe(district(game,player(game)))} &nbsp;·&nbsp; ${weather[0].toUpperCase()+weather.slice(1)}</div>
+      screen.innerHTML=`<div class="ph-time">${time()}</div><div class="ph-place">${icon(weatherIcon)} ${safe(district(game,player(game)))} &nbsp;·&nbsp; ${{clear:'맑음',cloudy:'구름',overcast:'흐림',rain:'비',storm:'폭풍우',fog:'안개'}[weather]||weather}</div>
       ${contactRow(contacts[first],first,'home')}<div class="ph-dock">${apps.map(([cmd,title,color])=>'<button data-act="'+cmd+'" class="ph-tile" style="--paint:'+color+'">'+icon(cmd)+'<span>'+title+'</span></button>').join('')}</div>`;
     }else{
-      const title=({messages:'Inbox',contacts:'Directory',chat:'Messages',contact:'Contact'})[mode];
+      const title=({messages:'받은 편지함',contacts:'주소록',chat:'메시지',contact:'연락처'})[mode];
       let body='';
       if(mode==='contacts'||mode==='messages'){
-        body='<h1>'+(mode==='messages'?'Messages':'Contacts')+'</h1>'+contacts.map((o,i)=>contactRow(o,i,mode)).join('');
+        body='<h1>'+(mode==='messages'?'메시지':'연락처')+'</h1>'+contacts.map((o,i)=>contactRow(o,i,mode)).join('');
       }else{
         const target=place(index);
         const pin=target?'<button data-act="locate" class="ph-link">'+icon('pin')+safe(target.name)+'</button>':'';
         body='<div class="ph-person">'+avatar(c)+'<h1>'+c.name+'</h1><small>'+c.role+' &nbsp;·&nbsp; '+c.time+'</small></div>';
-        if(mode==='contact')body+='<div class="ph-push"></div><button class="ph-link" data-act="chat">'+icon('messages')+'Message</button>'+pin;
+        if(mode==='contact')body+='<div class="ph-push"></div><button class="ph-link" data-act="chat">'+icon('messages')+'메시지</button>'+pin;
         else{
           c.read=true;
           body+='<div class="ph-chat">'+c.thread.map(m=>'<div class="ph-bubble'+(m.mine?' ph-mine':'')+'">'+safe(m.text)+'</div>').join('')+'</div><div class="ph-push"></div>';
@@ -80,7 +80,7 @@ export function handset(root,game,actions) {
           body+=pin;
         }
       }
-      screen.innerHTML='<div class="ph-top">'+glyph('back','Back')+'<strong>'+title+'</strong>'+glyph('close','Disconnect')+'</div>'+body;
+      screen.innerHTML='<div class="ph-top">'+glyph('back','뒤로')+'<strong>'+title+'</strong>'+glyph('close','연결 끊기')+'</div>'+body;
       const chat=screen.querySelector('.ph-chat');
       if(chat)chat.scrollTop=chat.scrollHeight;
     }

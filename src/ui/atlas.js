@@ -16,8 +16,8 @@ export function district(game,p) {
   const city=game.city,at=city?.districtAt?.(p.x,p.z);
   if(at)return city.precincts?.find(d=>d.id===at)?.name||at.replaceAll('_',' ').toUpperCase();
   const d=city?.districts?.find(d=>inside(p.x,p.z,d.polygon));
-  return ({deco_beach:'Heritage Quarter',bay:'Lumen Bay',downtown:'The Spires',las_palmas:'The Terraces',port:'Orbital Port',
-    suburb:'The Groves',wetland:'The Wild',midtown:p.x< -45?'Holo Arts':'Core Precinct',highway:'Maglev Spine'})[d?.id]||d?.name||'Port Solana';
+  return ({deco_beach:'헤리티지 구역',bay:'루멘 베이',downtown:'스파이어',las_palmas:'테라스',port:'궤도 항구',
+    suburb:'그로브',wetland:'와일드',midtown:p.x< -45?'홀로 아츠':'코어 구역',highway:'마그레브 스파인'})[d?.id]||d?.name||'포트 솔라나';
 }
 export function player(game) {
   return game.player?.vehicle?.position || game.player?.position || game.city?.spawns?.player || game.camera.position;

@@ -3,9 +3,9 @@
 // surface hierarchy. No auxiliary render pass or draw calls.
 import {panelLayout} from './safe.js';
 const opt={static:true,surfaces:true,dynamic:false};
-const names={skimmer:'SKIMMER',cruiser:'CRUISER',family_pod:'FAMILY POD',air_taxi:'AIR TAXI',hauler:'FREIGHT',air_bus:'TRANSIT',
-  medevac:'MEDEVAC',interceptor:'INTERCEPTOR',hover_pod:'POD',bike:'SKY BIKE',observer:'OBSERVER',courier:'COURIER',heavy_lift:'LIFTER'};
-const label=a=>names[a.type]||a.role==='warden'&&'WARDEN'||a.role==='android'&&'ANDROID'||a.role==='service'&&'SERVICE'||(a.spec?'TRANSIT':'CITIZEN');
+const names={skimmer:'스키머',cruiser:'크루저',family_pod:'패밀리 포드',air_taxi:'에어 택시',hauler:'화물기',air_bus:'교통편',
+  medevac:'의료편',interceptor:'요격기',hover_pod:'포드',bike:'스카이 바이크',observer:'옵저버',courier:'택배기',heavy_lift:'리프터'};
+const label=a=>names[a.type]||a.role==='warden'&&'감시병'||a.role==='android'&&'안드로이드'||a.role==='service'&&'서비스'||(a.spec?'교통편':'시민');
 const maxTags=4;
 const sq=x=>x*x;
 export function projection(g,root,map,settings){
@@ -85,7 +85,7 @@ export function projection(g,root,map,settings){
       objects.push(o);
     }
     pick(focus,0);if(sweep)pick(scanned,0);
-    pick(mission,1,'OBJECTIVE');pick(hack,1,hack?.kind==='facade'?'SMART FAÇADE':hack?.kind==='observer'?'OBSERVER':'POD LINK');
+    pick(mission,1,'목표');pick(hack,1,hack?.kind==='facade'?'스마트 파사드':hack?.kind==='observer'?'옵저버':'포드 링크');
     for(const w of g.meridian?.wardens||[])pick(w.officer);
     for(const actor of g.characters?.peds||g.gameplay?.peds?.people||[])pick(actor);
     for(const actor of g.vehicles?.list||[])pick(actor);
@@ -108,7 +108,7 @@ export function projection(g,root,map,settings){
       const name=o.description||label(o.a),id=Number(o.a.id)%1000||ids.get(o.a);
       const title=o.description||name+'  '+String(id).padStart(3,'0');
       if(tag.name.textContent!==title){tag.name.textContent=title;layout.dirty(tag.el)}
-      tag.el.classList.toggle('ma-watch',/WARDEN|INTERCEPTOR|OBSERVER/.test(name));
+      tag.el.classList.toggle('ma-watch',/감시병|요격기|옵저버/.test(name));
       const metres=Math.round(Math.sqrt(o.d))+' m';
       if(tag.range.textContent!==metres)tag.range.textContent=metres;
     }

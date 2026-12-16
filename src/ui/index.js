@@ -17,7 +17,7 @@ async function install(game) {
   const root=document.createElement('div');
   root.id='solana';
   root.innerHTML=`<style>${styles}${menus}</style>
-    <div class="ps-screen ps-cover" hidden><div class="ps-title">${logo}<div class="ps-start"><i></i>Press any key</div></div></div>
+    <div class="ps-screen ps-cover" hidden><div class="ps-title">${logo}<div class="ps-start"><i></i>아무 키나 누르세요</div></div></div>
     <div class="ps-screen ps-hud" hidden>
       <div class="ps-screen ps-hit"></div>
       <div class="ps-pin ps-ne">
@@ -31,7 +31,7 @@ async function install(game) {
         <div class="ps-vitals">${health}<div class="ps-meter"><i></i></div>${armor}<div class="ps-meter"><i></i></div></div>
       </div>
       <div class="ps-pin ps-se" hidden>
-        <div class="ps-speed"><b></b><span><em></em><small>MPH</small></span></div>
+        <div class="ps-speed"><b></b><span><em></em><small>km/h</small></span></div>
         <div class="ps-meter ps-revs"><i></i></div>
       </div>
       <div class="ps-pin ps-radio" hidden>
@@ -95,8 +95,8 @@ async function install(game) {
     if(!disabled)hit.animate([{opacity:Math.min(1,.25+(e?.amount||10)*.024)},{opacity:0}],{duration:720,easing:'ease-out'});
   });
   game.events.on('radio:changed',station=>{
-    text(channel,station?station.frequency+'  /  '+station.genre:'Radio');
-    text(stationName,station?.name||'Off');
+    text(channel,station?station.frequency+'  /  '+station.genre:'라디오');
+    text(stationName,station?.name||'꺼짐');
     text(radio.querySelector('.ma-host'),station?station.dj+' · '+station.host:'');
     radio.style.setProperty('--station',station?.color||'#efeee3');
     radio.style.setProperty('--beat',(60/(station?.bpm||100))+'s');
@@ -141,7 +141,7 @@ async function install(game) {
       if(state==='playing'&&!game.debug.photo)indicators();
       if(hud.hidden)return;
       if(!settings.subtitles&&!sub.hidden){show(sub,false);timers.delete(sub)}
-      if(map.gps.advance(dt,player(game),!!game.player?.vehicle))api.toast('Destination reached');
+      if(map.gps.advance(dt,player(game),!!game.player?.vehicle))api.toast('목적지에 도착했습니다');
       if(timers.size)for(const [el,t] of timers) {
         if(t>dt)timers.set(el,t-dt);else{timers.delete(el);show(el,false)}
       }
@@ -175,7 +175,7 @@ async function install(game) {
         const still=Math.abs(v.speed||0)<.2 && !(v.controls?.throttle>.04);
         stopped=still?stopped+delta:0;
         speed.classList.toggle('ps-idle',stopped>1.3);
-        text(vel,String(Math.round(Math.abs(v.speed||0)*2.236936)));
+        text(vel,String(Math.round(Math.abs(v.speed||0)*3.6)));
         const reverse=v.lights?.reverse||v.controls?.reverse||v.gear<0;
         text(gear,reverse?'R':!v.gear||still?'N':'D'+v.gear);
         const lit=(game.uniforms.uTime.value*1.57)%1>=.48;
@@ -192,9 +192,9 @@ async function install(game) {
 export default {
   name:'ui',
   async init(game) {
-    game.loading.progress('ui',.1,'Aligning the neural link');
+    game.loading.progress('ui',.1,'뉴럴 링크 정렬 중');
     game.ui=await install(game);
-    game.loading.progress('ui',1,'Welcome to Port Solana');
+    game.loading.progress('ui',1,'포트 솔라나에 오신 것을 환영합니다');
   },
   lateUpdate(dt,game){game.ui.tick(dt)}
 };

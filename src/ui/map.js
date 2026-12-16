@@ -5,25 +5,25 @@ const bound=n=>Math.max(-1600,Math.min(1600,n));
 export function cityMap(root,game,map,back) {
   const panel=document.createElement('section');
   panel.className='ps-screen ps-map';panel.hidden=true;
-  panel.innerHTML=`<div class="ps-chart"><canvas aria-label="Map of Port Solana"></canvas>
+  panel.innerHTML=`<div class="ps-chart"><canvas aria-label="포트 솔라나 지도"></canvas>
     <i class="ps-centerpin"></i><div class="ps-north">N<i></i></div>
     <div class="ps-scale"></div>
-    <div class="ps-zoom"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button></div>
+    <div class="ps-zoom"><button aria-label="확대">+</button><button aria-label="축소">−</button></div>
   </div>
   <aside>
     <div class="ps-brand">${logo}</div>
-    <h1>City map</h1>
+    <h1>도시 지도</h1>
     <div class="ps-place"></div>
     <div class="ps-key">
-      <div><i class="ps-dot-player"></i>You</div><div><i class="ps-dot-gps"></i>Waypoint</div>
-      <div><i class="ps-dot-job"></i>Mission</div><div><i class="ps-dot-poi"></i>Landmark</div>
-      <div><i class="ps-dot-shop"></i>Shop</div><div><i class="ps-dot-cop"></i>Wardens</div>
+      <div><i class="ps-dot-player"></i>나</div><div><i class="ps-dot-gps"></i>목적지</div>
+      <div><i class="ps-dot-job"></i>미션</div><div><i class="ps-dot-poi"></i>명소</div>
+      <div><i class="ps-dot-shop"></i>상점</div><div><i class="ps-dot-cop"></i>감시병</div>
     </div>
-    <label class="ps-caption">Landmarks<select aria-label="Landmarks"><option value="">Choose a destination</option></select></label>
+    <label class="ps-caption">명소<select aria-label="명소"><option value="">목적지를 선택하세요</option></select></label>
     <button class="ps-job" hidden></button>
-    <button class="ps-clear" hidden>Clear waypoint</button>
-    <div class="ps-mapfoot"><p>Click to set a waypoint<br>Drag to pan · Scroll to zoom</p>
-    <button class="ps-back"><kbd>M</kbd> Back</button><button class="ps-focus"><kbd>C</kbd> Locate</button></div>
+    <button class="ps-clear" hidden>목적지 지우기</button>
+    <div class="ps-mapfoot"><p>클릭해 목적지 설정<br>드래그 이동 · 스크롤 확대</p>
+    <button class="ps-back"><kbd>M</kbd> 뒤로</button><button class="ps-focus"><kbd>C</kbd> 내 위치</button></div>
   </aside>`;
   root.append(panel);
   const canvas=panel.querySelector('canvas'),c=canvas.getContext('2d',{alpha:false}),select=panel.querySelector('select');
@@ -101,7 +101,7 @@ export function cityMap(root,game,map,back) {
       const target=missions?.current?.target||missions?.markers?.[0];
       job.hidden=!target;
       if(target){
-        job.textContent='◆  '+(missions.current?.title||target.title||'Mission');
+        job.textContent='◆  '+(missions.current?.title||target.title||'미션');
         job.onclick=()=>{select.value='';pin(target);x=z=0;zoom=1};
       }
       resize();

@@ -15,8 +15,8 @@ export function drawSigil(ctx,x,y,size,color='#c2f4ee'){
   ctx.save();ctx.translate(x,y);ctx.scale(size/100,size/100);ctx.fillStyle=color;
   ctx.fill(shape??=new Path2D(sigilPath));ctx.restore();
 }
-export const displayFont='"Segoe UI Variable Display","Segoe UI",Arial,sans-serif';
-export const dataFont='Consolas,"Lucida Console",monospace';
+export const displayFont='"Segoe UI Variable Display","Segoe UI","Noto Sans KR",Arial,sans-serif';
+export const dataFont='Consolas,"Lucida Console","Noto Sans KR",monospace';
 export function drawType(ctx,text,x,y,height,color='#f4f5ec'){
   ctx.save();ctx.font='600 '+(height*1.39)+'px '+displayFont;
   ctx.textBaseline='alphabetic';ctx.fillStyle=color;let p=x;

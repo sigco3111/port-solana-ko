@@ -75,7 +75,7 @@ export const handsetCSS=`
 #solana .ph-home .ph-time{font:350 2.82em var(--display);margin:0;letter-spacing:.035em}
 #solana .ph-place{font:500 .78em var(--mono);opacity:.91}
 #solana .ph-preview{border-radius:0;background:#17384bbc;border:none;border-left:2px solid #a5f7e4;margin-bottom:1.25em}
-#solana .ph-homebar:before{content:'DISCONNECT';font:500 .57em var(--mono);color:#a4dcd8;letter-spacing:.15em;background:none;height:auto;width:auto}
+#solana .ph-homebar:before{content:'연결 끊기';font:500 .57em var(--mono);color:#a4dcd8;letter-spacing:.15em;background:none;height:auto;width:auto}
 #solana .ph-tile{flex:1;border-top:1px solid #8abbbd61;padding-top:.8em}
 #solana .ph-tile svg{border-radius:0;color:var(--paint);background:none;padding:0;width:1.65em;height:1.65em}
 #solana .ph-screen h1{font:350 1.9em var(--display)}

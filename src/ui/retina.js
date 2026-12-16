@@ -1,6 +1,6 @@
 import {projection} from './projection.js';
 import {proclamations,sigilSVG,displayFont,dataFont} from './meridian.js';
-const levels=['In accord','Observation','Wardens','Intercept','Arbiters','Lockdown'];
+const levels=['조화','관찰','감시병','요격','중재자','봉쇄'];
 const clamp=(x,high)=>Math.max(0,Math.min(high,x));
 const text=(e,v)=>{if(e.textContent!==v)e.textContent=v};
 const cap=h=>h.replaceAll('_',' ').toUpperCase();
@@ -76,16 +76,16 @@ const css=`
 `;
 export function retina(root,g,map,s){
   const hud=root.querySelector('.ps-hud'),eye=root.querySelector('.ps-alert');
-  root.querySelector('.ps-cover').insertAdjacentHTML('beforeend','<div class="ma-title">'+sigilSVG+'<div>MERIDIAN<small>Planetary administration</small></div></div>');
-  hud.insertAdjacentHTML('afterbegin','<style>'+css+'</style><div class="ma-transmit" hidden>'+sigilSVG+'<div><small>MERIDIAN &nbsp; / &nbsp; ALL SECTORS</small><b></b><span class="ma-copy" hidden></span></div><i></i></div>');
-  hud.insertAdjacentHTML('beforeend','<div class="ma-flight" hidden><header><span></span><b></b></header><div><small>Airspeed</small><strong></strong>m/s</div><div><small>Altitude</small><strong></strong>m</div></div><div class="ma-hack" hidden><span></span><i><u></u></i></div>');
+  root.querySelector('.ps-cover').insertAdjacentHTML('beforeend','<div class="ma-title">'+sigilSVG+'<div>MERIDIAN<small>행성 행정부</small></div></div>');
+  hud.insertAdjacentHTML('afterbegin','<style>'+css+'</style><div class="ma-transmit" hidden>'+sigilSVG+'<div><small>MERIDIAN &nbsp; / &nbsp; 전 구역</small><b></b><span class="ma-copy" hidden></span></div><i></i></div>');
+  hud.insertAdjacentHTML('beforeend','<div class="ma-flight" hidden><header><span></span><b></b></header><div><small>대기속도</small><strong></strong>m/s</div><div><small>고도</small><strong></strong>m</div></div><div class="ma-hack" hidden><span></span><i><u></u></i></div>');
   hud.querySelector('.ps-sw').insertAdjacentHTML('beforeend','<div class="ma-link" hidden></div>');
   eye.innerHTML=`<svg class="ma-aperture" viewBox="0 0 80 72" fill="none" stroke="currentColor">
     <path d="M16 19A29 29 0 0 1 64 19M16 53A29 29 0 0 0 64 53" opacity=".48"/>
     <path d="M40 1V11M40 61V71M12 36H1M68 36H79" stroke-width="2"/>
     <g class="ma-lids" stroke-width="3"><path d="M6 36Q40 -3 74 36Q40 75 6 36Z"/></g>
     <circle cx="40" cy="36" r="10" fill="#082130" stroke-width="2"/><path fill="currentColor" d="M40 30L46 36L40 42L34 36Z"/></svg>
-    <div class="ma-read"><div><small>Compliance</small><b></b></div><i><u></u></i><em></em></div>`;
+    <div class="ma-read"><div><small>순응도</small><b></b></div><i><u></u></i><em></em></div>`;
   const $=q=>hud.querySelector(q);
   const card=$('.ma-transmit'),bar=$('.ma-transmit i'),textLine=$('.ma-transmit b'),flight=$('.ma-flight');
   const lids=$('.ma-lids'),score=$('.ma-read b'),action=$('.ma-read em'),meter=$('.ma-read u');
@@ -96,11 +96,11 @@ export function retina(root,g,map,s){
     const data=typeof value==='number'?{...proclamations[value%proclamations.length],id:value%proclamations.length}:value;
     g.events.emit('meridian:proclamation',{duration:8,...data});
   }
-  g.events.on('meridian:announce',e=>proclaim({text:['TRANSIT OPEN','OBSERVATION','WARDENS EN ROUTE','INTERCEPT ACTIVE','ARBITER ASSIGNED','DISTRICT SEALED'][e.level]||'DIRECT LINK',line:e.text,level:e.level,duration:5.7,local:true}));
+  g.events.on('meridian:announce',e=>proclaim({text:['통행 개방','관찰','감시병 출동','요격 활성','중재자 배정','구역 봉쇄'][e.level]||'직접 연결',line:e.text,level:e.level,duration:5.7,local:true}));
   g.events.on('meridian:proclamation',e=>{
     if(!e?.text||g.state!=='playing')return;
     left=duration=e.duration||8;expires=g.uniforms.uTime.value+left;text(textLine,e.text);
-    text(card.querySelector('small'),e.local?'MERIDIAN   /   DIRECT LINK':'MERIDIAN   /   ALL SECTORS');
+    text(card.querySelector('small'),e.local?'MERIDIAN   /   직접 연결':'MERIDIAN   /   전 구역');
     const anchor=e.anchor||e.position,copy=card.querySelector('.ma-copy');
     copy.hidden=!anchor||!e.line;text(copy,copy.hidden?'':e.line);
     card.hidden=false;card.classList.toggle('ma-priority',!!e.level);draw.anchor(card,anchor);
@@ -130,18 +130,18 @@ export function retina(root,g,map,s){
       meter.style.transform='scaleX('+(value/100)+')';
     }
     if(hack.hidden===!!h?.active)hack.hidden=!h?.active;
-    if(h?.active){text(hack.firstElementChild,(g.ui?.pad?'→':'X')+'   /   '+(h.label||'LINK'));hack.querySelector('u').style.transform='scaleX('+h.progress+')'}
+    if(h?.active){text(hack.firstElementChild,(g.ui?.pad?'→':'X')+'   /   '+(h.label||'링크'));hack.querySelector('u').style.transform='scaleX('+h.progress+')'}
     hud.classList.toggle('ma-air',!!f);
     if(flight.hidden===!!f)flight.hidden=!f;
     if(f){
       const a=f.altitude??v.position.y,tiers=g.city?.airways?.tiers||[40,80,150,300];
       const tier=tiers.reduce((u,w)=>Math.abs(u-a)<=Math.abs(w-a)?u:w);
       text(speed,String(Math.round(Math.abs(v.speed||0))));text(altitude,String(Math.round(a)));
-      text(band,'TIER  '+String(tiers.indexOf(tier)+1).padStart(2,'0')+'   /   '+tier+' m');
-      text(header,cap(f.hoverHold?'HOLD':f.mode||'HOVER'));
+      text(band,'층  '+String(tiers.indexOf(tier)+1).padStart(2,'0')+'   /   '+tier+' m');
+      text(header,cap(f.hoverHold?'호버 유지':({HOVER:'호버',CRUISE:'순항',BOOST:'부스트'})[f.mode]||f.mode||'호버'));
     }
     const active=s.arTags!==false;
-    if(lastSeq!==active){lastSeq=active;link.hidden=!active;text(link,'AR   /   LINKED')}
+    if(lastSeq!==active){lastSeq=active;link.hidden=!active;text(link,'AR   /   연결됨')}
   }
   return {tick,proclaim,anchor:draw.anchor};
 }

@@ -5,24 +5,25 @@ import {cityMap} from './map.js';
 import {player,district} from './atlas.js';
 import {logo} from './graphics.js';
 
-const menus=['Resume','City map','Settings','Controls','Credits'];
+const menus=['계속하기','도시 지도','설정','조작법','크레딧'];
+const weatherKo={clear:'맑음',cloudy:'구름',overcast:'흐림',rain:'비',storm:'폭풍우',fog:'안개'};
 const clocks=h=>String(Math.floor(h)%24).padStart(2,'0')+':'+String(Math.floor(h*60)%60).padStart(2,'0');
 
 const controls=[
-  ['On foot',['W A S D','Move'],['Shift','Sprint'],['G','Start job'],['Space','Jump / vault'],['F / Enter','Enter vehicle'],['Mouse 2','Aim'],['Mouse 1','Attack'],['R','Reload'],['Q / E','Cycle equipment'],['1 – 5','Select slot']],
-  ['Flight',['W / S','Throttle'],['A / D','Bank'],['Space / Ctrl','Climb / descend'],['H','Hover hold'],['L','Lights'],['X','Hack'],['Tab','Tune radio'],['F / Enter','Leave vehicle']],
-  ['General',['Mouse','Look'],['C','Camera distance'],['U','AR tags · hold to scan'],['M','City map'],['I','Neural link'],['P / Esc','Pause'],['T / Shift T','Time ± 1 hour'],['Y','Change weather'],['F2','Photo mode'],['F3','Performance tools']]
+  ['도보',['W A S D','이동'],['Shift','달리기'],['G','일 시작'],['Space','점프 / 넘기'],['F / Enter','차량 탑승'],['Mouse 2','조준'],['Mouse 1','공격'],['R','재장전'],['Q / E','장비 전환'],['1 – 5','슬롯 선택']],
+  ['비행',['W / S','스로틀'],['A / D','선회'],['Space / Ctrl','상승 / 하강'],['H','호버 유지'],['L','라이트'],['X','해킹'],['Tab','라디오 주파수'],['F / Enter','차량 내리기']],
+  ['공통',['Mouse','시점'],['C','카메라 거리'],['U','AR 태그 · 길게 눌러 스캔'],['M','도시 지도'],['I','뉴럴 링크'],['P / Esc','일시정지'],['T / Shift T','시간 ± 1시간'],['Y','날씨 변경'],['F2','포토 모드'],['F3','성능 도구']]
 ];
 export function menusFor(root,g,atlas,s) {
   const pause=document.createElement('section'),photo=document.createElement('section');
   pause.className='ps-screen ps-pause';pause.hidden=photo.hidden=true;
   pause.innerHTML=`<style>${optionsCSS}</style><nav><div class="ps-brand">${logo}</div>
     <div class="ps-nav">${menus.map(label=>'<button>'+label+'</button>').join('')}</div>
-    <div class="ps-here"><span class="ps-caption">Paused</span><strong></strong></div>
+    <div class="ps-here"><span class="ps-caption">일시정지</span><strong></strong></div>
     </nav><div class="ps-page" hidden></div><div class="ps-clock"></div><div class="ps-help"></div>`;
   photo.className='ps-photo';
-  photo.innerHTML=`<div class="ps-caption">Photo mode</div><strong></strong><div>WASD &nbsp; Move &nbsp; · &nbsp; Q / E &nbsp; Height &nbsp; · &nbsp; Shift &nbsp; Fast</div>
-    <div>+ / − &nbsp; Zoom &nbsp; · &nbsp; G &nbsp; Guides &nbsp; · &nbsp; F2 &nbsp; Return</div>`;
+  photo.innerHTML=`<div class="ps-caption">포토 모드</div><strong></strong><div>WASD &nbsp; 이동 &nbsp; · &nbsp; Q / E &nbsp; 높이 &nbsp; · &nbsp; Shift &nbsp; 빠르게</div>
+    <div>+ / − &nbsp; 줌 &nbsp; · &nbsp; G &nbsp; 가이드 &nbsp; · &nbsp; F2 &nbsp; 돌아가기</div>`;
   root.append(pause,photo);
   const nav=pause.querySelectorAll('button'),page=pause.querySelector('.ps-page'),clock=pause.querySelector('.ps-clock');
   let selected=0,backToPause=false,previousPause=false,photoFov=60,photoTimer=0,pausedByUnlock=false;
@@ -74,8 +75,8 @@ export function menusFor(root,g,atlas,s) {
   }
   function hints(){
     const detail=selected===2&&!page.hidden;
-    help.innerHTML=devices.pad?(detail?'<kbd>LB</kbd> <kbd>RB</kbd> Page &nbsp; <kbd>← →</kbd> Adjust &nbsp; ':'')+
-      '<kbd>A</kbd> Select &nbsp; <kbd>B</kbd> Back':detail?'<kbd>Tab</kbd> Focus &nbsp; <kbd>← →</kbd> Adjust &nbsp; <kbd>Esc</kbd> Back':'';
+    help.innerHTML=devices.pad?(detail?'<kbd>LB</kbd> <kbd>RB</kbd> 페이지 &nbsp; <kbd>← →</kbd> 조절 &nbsp; ':'')+
+      '<kbd>A</kbd> 선택 &nbsp; <kbd>B</kbd> 뒤로':detail?'<kbd>Tab</kbd> 포커스 &nbsp; <kbd>← →</kbd> 조절 &nbsp; <kbd>Esc</kbd> 뒤로':'';
   }
   function padControl(i,arrow,analog){
     if(phone.visible){
@@ -115,8 +116,8 @@ export function menusFor(root,g,atlas,s) {
   g.events.on('ui:device',pad=>{
     hints();
     photo.lastElementChild.previousElementSibling.hidden=pad;
-    photo.lastElementChild.innerHTML=pad?'LS &nbsp; Move &nbsp; · &nbsp; RS &nbsp; Look &nbsp; · &nbsp; Triggers &nbsp; Height<br>LB / RB &nbsp; Zoom &nbsp; · &nbsp; A &nbsp; Guides &nbsp; · &nbsp; B &nbsp; Return':
-      '+ / − &nbsp; Zoom &nbsp; · &nbsp; G &nbsp; Guides &nbsp; · &nbsp; F2 &nbsp; Return';
+    photo.lastElementChild.innerHTML=pad?'LS &nbsp; 이동 &nbsp; · &nbsp; RS &nbsp; 시점 &nbsp; · &nbsp; 트리거 &nbsp; 높이<br>LB / RB &nbsp; 줌 &nbsp; · &nbsp; A &nbsp; 가이드 &nbsp; · &nbsp; B &nbsp; 돌아가기':
+      '+ / − &nbsp; 줌 &nbsp; · &nbsp; G &nbsp; 가이드 &nbsp; · &nbsp; F2 &nbsp; 돌아가기';
     if(!page.hidden&&selected===3)navigate(3);
   });
   function highlight(){
@@ -134,21 +135,21 @@ export function menusFor(root,g,atlas,s) {
     hints();
     if(i===2)settings.draw();
     const guideKeys=devices.pad?[
-      ['On foot',['LS','Move'],['RS','Look'],['LS press','Sprint'],['A','Jump'],['Y','Enter vehicle'],['X','Interact'],['←','AR tags · hold to scan'],['→','Hack']],
-      ['Flight',['RT / LT','Throttle / brake'],['LS','Bank / climb'],['A','Climb'],['Y','Leave vehicle'],['↓','Radio'],['← / →','Hold / lights']],
-      ['General',['Menu','Pause'],['View','City map'],['B','Neural link / back'],['↑','Photo mode'],['LB / RB','Change page']]
+      ['도보',['LS','이동'],['RS','시점'],['LS 누르기','달리기'],['A','점프'],['Y','차량 탑승'],['X','상호작용'],['←','AR 태그 · 길게 눌러 스캔'],['→','해킹']],
+      ['비행',['RT / LT','스로틀 / 브레이크'],['LS','선회 / 상승'],['A','상승'],['Y','차량 내리기'],['↓','라디오'],['← / →','호버 / 라이트']],
+      ['공통',['Menu','일시정지'],['View','도시 지도'],['B','뉴럴 링크 / 뒤로'],['↑','포토 모드'],['LB / RB','페이지 전환']]
     ]:controls.map(([section,...lines])=>[section,...lines.map(([keys,action])=>[
       keys.replace(/\b(?:Shift|Tab|Space|[A-Z])\b/g,k=>{
         const code=k.length===1?'Key'+k:k==='Shift'?'ShiftLeft':k;
         return keyName(s.bindings[code]||code);
       }),action])]);
-    if(i===3)page.innerHTML='<h1>Controls</h1><div class="ps-controls">'+guideKeys.map(([title,...rows])=>
+    if(i===3)page.innerHTML='<h1>조작법</h1><div class="ps-controls">'+guideKeys.map(([title,...rows])=>
       '<div><h2>'+title+'</h2>'+rows.map(([key,action])=>'<div><span>'+action+'</span> <kbd>'+key+'</kbd></div>').join('')+'</div>').join('')+'</div>';
-    if(i===4)page.innerHTML=`<h1>Credits</h1><div class="ps-credits"><h2>Port Solana</h2>
-      <p>An original open-world game by the Port Solana team.</p>
-      <h2>World & simulation</h2><p>City planning, architecture, materials, nature, atmosphere, vehicles, characters and gameplay</p>
-      <h2>Music & sound</h2><p>Apogee · The Weave · Hadal Blue · Moss Radio<br>Original scores performed live in Web Audio</p>
-      <h2>Technology</h2><p>Built with three.js and WebGL 2</p></div>`;
+    if(i===4)page.innerHTML=`<h1>크레딧</h1><div class="ps-credits"><h2>Port Solana</h2>
+      <p>Port Solana 팀의 오리지널 오픈월드 게임.</p>
+      <h2>세계와 시뮬레이션</h2><p>도시 계획, 건축, 재질, 자연, 대기, 차량, 캐릭터, 게임플레이</p>
+      <h2>음악과 사운드</h2><p>Apogee · The Weave · Hadal Blue · Moss Radio<br>Web Audio로 실시간 연주되는 오리지널 스코어</p>
+      <h2>기술</h2><p>three.js와 WebGL 2로 제작</p></div>`;
     page.scrollTop=0;
     page.animate([{opacity:0,translate:'12px 0'},{opacity:1,translate:'0 0'}],{duration:210});
   }
@@ -196,7 +197,7 @@ export function menusFor(root,g,atlas,s) {
       if(!e.repeat&&scanTimer===null)scanTimer=setTimeout(()=>{
         scanTimer=null;
         if(g.state==='playing'&&!phone.visible&&!g.debug.photo){
-          g.events.emit('ui:scan',{seconds:2.4});g.ui.toast('Local scan',1.1);
+          g.events.emit('ui:scan',{seconds:2.4});g.ui.toast('주변 스캔',1.1);
         }
       },320);
       return;
@@ -226,7 +227,8 @@ export function menusFor(root,g,atlas,s) {
     tick(dt){
       if(!photo.hidden && (photoTimer-=dt)<=0)guide(false);
       if(!pause.hidden){
-        const v=clocks(g.time.hours)+'   /   '+(g.env?.weather||g.params.weather||'clear');
+        const w=g.env?.weather||g.params.weather||'clear';
+        const v=clocks(g.time.hours)+'   /   '+(weatherKo[w]||w);
         if(clock.textContent!==v)clock.textContent=v;
       }
     },

@@ -1,16 +1,16 @@
-const tabs=['Graphics','Audio','Interface','Bindings'];
+const tabs=['그래픽','오디오','인터페이스','키 설정'];
 const defaults={
-  KeyW:'Move forward / accelerate',KeyS:'Move back / brake',KeyA:'Move left',KeyD:'Move right',
-  ShiftLeft:'Sprint',Space:'Jump / climb',KeyF:'Enter / leave vehicle',KeyG:'Interact',
-  KeyC:'Camera',KeyH:'Hover hold',KeyL:'Headlights',Tab:'Radio station',
-  KeyR:'Reload',KeyQ:'Previous slot',KeyE:'Next slot',KeyV:'First person'
+  KeyW:'앞으로 / 가속',KeyS:'뒤로 / 제동',KeyA:'왼쪽 이동',KeyD:'오른쪽 이동',
+  ShiftLeft:'달리기',Space:'점프 / 오르기',KeyF:'차량 타기 / 내리기',KeyG:'상호작용',
+  KeyC:'카메라',KeyH:'호버 유지',KeyL:'전조등',Tab:'라디오 채널',
+  KeyR:'재장전',KeyQ:'이전 슬롯',KeyE:'다음 슬롯',KeyV:'1인칭'
 };
 export const keys=Object.keys(defaults);
 export const keyName=k=>k.replace(/^Key|^Digit/,'').replace('ShiftLeft','Shift').replace('ShiftRight','R Shift').replace('BracketLeft','[').replace('BracketRight',']');
 const store='solana.options.v1';
 const pct=x=>Math.round(x*100)+'%';
 const clock=h=>String(Math.floor(h)%24).padStart(2,'0')+':'+String(Math.floor(h*60)%60).padStart(2,'0');
-const names={high:'High',medium:'Medium',low:'Low',ultra:'Ultra','north-up':'North-up','heading-up':'Heading-up',safe:'Blue & gold'};
+const names={high:'높음',medium:'중간',low:'낮음',ultra:'울트라','north-up':'북쪽 고정','heading-up':'진행 방향',safe:'파랑·금색',clear:'맑음',cloudy:'구름',overcast:'흐림',rain:'비',storm:'폭풍우',fog:'안개'};
 const title=v=>names[v]||v[0].toUpperCase()+v.slice(1);
 export function optionsFor(root,g,s,page) {
   let active=0,waiting=null;
@@ -53,7 +53,7 @@ export function optionsFor(root,g,s,page) {
     e.preventDefault();e.stopImmediatePropagation();
     if(e.code==='Escape'){resetCapture();return true}
     if(!/^(Key[A-Z]|Digit[06-9]|Space|ShiftLeft|ShiftRight|Tab)$/.test(e.code)||['KeyP','KeyI','KeyM','KeyT','KeyY','KeyU','KeyX'].includes(e.code)){
-      page.querySelector('.ps-bind-help').textContent='Choose another key. That key is reserved.';return true;
+      page.querySelector('.ps-bind-help').textContent='다른 키를 선택하세요. 그 키는 예약되어 있습니다.';return true;
     }
     const old=bindings[waiting]||waiting;
     const conflict=keys.find(k=>(bindings[k]||k)===e.code);
@@ -61,10 +61,10 @@ export function optionsFor(root,g,s,page) {
     bindings[waiting]=e.code;set('bindings',bindings);resetCapture();
     return true;
   }
-  g.events.on('ui:ar',()=>{set('arTags',!s.arTags);g.ui.toast(s.arTags?'AR tags linked':'AR tags hidden',1.65)});
+  g.events.on('ui:ar',()=>{set('arTags',!s.arTags);g.ui.toast(s.arTags?'AR 태그 연결됨':'AR 태그 숨김',1.65)});
   function draw(tab=0){
     active=tab;waiting=null;
-    page.innerHTML='<h1>Settings</h1><div class="ps-tabs">'+tabs.map((name,i)=>'<button aria-pressed="'+(tab===i)+'">'+name+'</button>').join('')+'</div><div class="ps-options"></div>';
+    page.innerHTML='<h1>설정</h1><div class="ps-tabs">'+tabs.map((name,i)=>'<button aria-pressed="'+(tab===i)+'">'+name+'</button>').join('')+'</div><div class="ps-options"></div>';
     const content=page.lastElementChild;
     page.querySelectorAll('.ps-tabs button').forEach((btn,i)=>btn.onclick=()=>{draw(i);g.audio?.play('ui',{volume:.4})});
     function group(name){
@@ -90,44 +90,44 @@ export function optionsFor(root,g,s,page) {
       row.append(range,read);
     }
     if(tab===0){
-      const col=group('Display'),camera=group('Camera & world');
-      option(col,'Quality','quality',g.render.quality,['low','medium','high','ultra']);
-      option(col,'Render scale','scale',g.render.scale||1,[.7,1,.025],pct);
-      option(col,'Motion blur','blur',graphics('blur'));
-      option(col,'Temporal AA','taa',graphics('taa'));
-      option(col,'Shadows','shadows',graphics('shadows'));
-      option(col,'Performance HUD','perf',!document.getElementById('metrics').hidden);
-      option(camera,'Field of view','fov',s.fov,[45,90,1],v=>v+'°');
-      option(camera,'Sensitivity','sensitivity',s.sensitivity,[.25,3,.05],pct);
-      option(camera,'Invert Y','invertY',s.invertY);
-      option(camera,'Time of day',null,g.time.hours,[0,23.99,.01],clock,v=>{g.time.hours=v;g.env?.setTime(v)});
-      option(camera,'Weather',null,g.env?.weather||'clear',['clear','cloudy','overcast','rain','storm'],String,v=>g.env?.setWeather(v,0));
-      content.insertAdjacentHTML('afterend','<p class="ps-bind-help">Motion blur and temporal AA use High or Ultra quality.</p>');
+      const col=group('화면'),camera=group('카메라와 세계');
+      option(col,'품질','quality',g.render.quality,['low','medium','high','ultra']);
+      option(col,'렌더링 배율','scale',g.render.scale||1,[.7,1,.025],pct);
+      option(col,'모션 블러','blur',graphics('blur'));
+      option(col,'템포럴 AA','taa',graphics('taa'));
+      option(col,'그림자','shadows',graphics('shadows'));
+      option(col,'성능 HUD','perf',!document.getElementById('metrics').hidden);
+      option(camera,'시야각','fov',s.fov,[45,90,1],v=>v+'°');
+      option(camera,'민감도','sensitivity',s.sensitivity,[.25,3,.05],pct);
+      option(camera,'Y축 반전','invertY',s.invertY);
+      option(camera,'시간대',null,g.time.hours,[0,23.99,.01],clock,v=>{g.time.hours=v;g.env?.setTime(v)});
+      option(camera,'날씨',null,g.env?.weather||'clear',['clear','cloudy','overcast','rain','storm'],String,v=>g.env?.setWeather(v,0));
+      content.insertAdjacentHTML('afterend','<p class="ps-bind-help">모션 블러와 템포럴 AA는 높음 또는 울트라 품질에서 작동합니다.</p>');
     }
     if(tab===1){
-      const main=group('Main mix'),scene=group('World');
+      const main=group('메인 믹스'),scene=group('세계');
       const levels=g.audio?.levels;
-      if(!levels){main.append('Audio unavailable');return}
-      for(const [k,name] of Object.entries({master:'Master',music:'Music & radio',ui:'Interface',sfx:'Sound effects',ambience:'Ambience',dialogue:'Dialogue'})){
+      if(!levels){main.append('오디오를 사용할 수 없습니다');return}
+      for(const [k,name] of Object.entries({master:'마스터',music:'음악과 라디오',ui:'인터페이스',sfx:'효과음',ambience:'환경음',dialogue:'대사'})){
         option(['master','music','ui'].includes(k)?main:scene,name,null,levels[k],[0,1,.01],pct,v=>{
           g.audio.setVolume(k,v);set('sound',{...g.audio.levels});
         });
       }
-      content.insertAdjacentHTML('afterend','<p class="ps-bind-help">Dialogue adjusts Meridian and street voices. Story lines appear in subtitles.</p>');
+      content.insertAdjacentHTML('afterend','<p class="ps-bind-help">대사는 메리디안과 거리 목소리의 음량을 조절합니다. 스토리 대사는 자막으로 표시됩니다.</p>');
     }
     if(tab===2){
-      const text=group('Accessibility'),hud=group('HUD elements');
-      option(text,'AR tags','arTags',s.arTags);
-      option(text,'Subtitles','subtitles',s.subtitles);
-      option(text,'Text size','subtitleSize',prefs.subtitleSize??1,[.8,1.6,.05],pct);
-      option(text,'Background','backdrop',prefs.backdrop??.82,[0,1,.05],pct);
-      option(text,'Minimap','mapOrientation',s.mapOrientation,['heading-up','north-up']);
-      option(text,'Map palette','palette',s.palette||'standard',['standard','safe']);
-      text.insertAdjacentHTML('beforeend','<div class="ps-sample"><b>ALBA</b> I’ll meet you outside.</div>');
-      for(const [k,label] of Object.entries({minimap:'Minimap',vitals:'Health & armour',money:'Credits',wanted:'Compliance',speed:'Flight & speed',radio:'Radio station',objective:'Objectives',equipment:'Equipment'}))option(hud,label,k,prefs[k]!==false);
+      const text=group('접근성'),hud=group('HUD 요소');
+      option(text,'AR 태그','arTags',s.arTags);
+      option(text,'자막','subtitles',s.subtitles);
+      option(text,'글자 크기','subtitleSize',prefs.subtitleSize??1,[.8,1.6,.05],pct);
+      option(text,'배경','backdrop',prefs.backdrop??.82,[0,1,.05],pct);
+      option(text,'미니맵','mapOrientation',s.mapOrientation,['heading-up','north-up']);
+      option(text,'지도 색상','palette',s.palette||'standard',['standard','safe']);
+      text.insertAdjacentHTML('beforeend','<div class="ps-sample"><b>알바</b> 밖에서 만나요.</div>');
+      for(const [k,label] of Object.entries({minimap:'미니맵',vitals:'체력과 방어구',money:'크레딧',wanted:'순응도',speed:'비행과 속도',radio:'라디오 채널',objective:'목표',equipment:'장비'}))option(hud,label,k,prefs[k]!==false);
     }
     if(tab===3){
-      const cols=[group('Movement'),group('Actions')];
+      const cols=[group('이동'),group('행동')];
       keys.forEach((k,i)=>{
         const btn=document.createElement('button');btn.className='ps-bind';
         btn.dataset.binding=k;btn.innerHTML=defaults[k]+'<kbd>'+keyName(bindings[k]||k)+'</kbd>';
@@ -135,11 +135,11 @@ export function optionsFor(root,g,s,page) {
           if(waiting)resetCapture();
           else{
             waiting=k;btn.classList.add('ps-await');btn.lastElementChild.textContent='…';
-            page.querySelector('.ps-bind-help').textContent='Press a key to assign. Esc cancels. Shared keys swap assignments.';
+            page.querySelector('.ps-bind-help').textContent='할당할 키를 누르세요. Esc는 취소. 겹치는 키는 서로 바뀝니다.';
           }
         };cols[+(i>=8)].append(btn);
       });
-      content.insertAdjacentHTML('afterend','<div class="ps-bind-help">Choose an action to change its keyboard shortcut.</div><button class="ps-reset">Restore defaults</button>');
+      content.insertAdjacentHTML('afterend','<div class="ps-bind-help">단축키를 바꿀 동작을 선택하세요.</div><button class="ps-reset">기본값으로 복원</button>');
       page.lastElementChild.onclick=()=>{for(const k of keys)delete bindings[k];set('bindings',bindings);draw(3)};
     }
     page.scrollTop=0;

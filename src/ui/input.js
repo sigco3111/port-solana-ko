@@ -15,10 +15,10 @@ export function installInput(root,g,s,onPad) {
   const mode=value=>{
     if(value===pad)return;
     pad=value;root.classList.toggle('ps-pad',pad);
-    root.querySelector('.ps-start').innerHTML=pad?'<kbd>A</kbd> Start':'<i></i>Press any key';
+    root.querySelector('.ps-start').innerHTML=pad?'<kbd>A</kbd> 시작':'<i></i>아무 키나 누르세요';
     root.querySelector('.ps-radio kbd').textContent=pad?'↓':keyName(s.bindings.Tab||'Tab');
-    root.querySelector('.ph-key').innerHTML=pad?'<kbd>B</kbd> &nbsp; Back':'<kbd>I</kbd> &nbsp; Close &nbsp; · &nbsp; <kbd>Esc</kbd> &nbsp; Back';
-    root.querySelector('.ps-mapfoot').querySelector('p').innerHTML=pad?'Left stick to pan · A to pin<br>LB / RB to zoom · X to clear<br>D-pad landmarks · Y for job':'Click to set a waypoint<br>Drag to pan · Scroll to zoom';
+    root.querySelector('.ph-key').innerHTML=pad?'<kbd>B</kbd> &nbsp; 뒤로':'<kbd>I</kbd> &nbsp; 닫기 &nbsp; · &nbsp; <kbd>Esc</kbd> &nbsp; 뒤로';
+    root.querySelector('.ps-mapfoot').querySelector('p').innerHTML=pad?'왼쪽 스틱 이동 · A로 핀<br>LB / RB 확대 · X로 지우기<br>십자키 명소 · Y로 미션':'클릭해 목적지 설정<br>드래그 이동 · 스크롤 확대';
     root.querySelector('.ps-back kbd').textContent=pad?'B':'M';
     root.querySelector('.ps-focus kbd').textContent=pad?'LS':'C';
     g.events.emit('ui:device',pad);
