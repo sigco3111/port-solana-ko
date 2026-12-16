@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Port Solana</title>
+<title>포트 솔라나</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:,">
 <style>
-html,body{margin:0;overflow:hidden;background:#09191e;color:#fff;font-family:system-ui,sans-serif}
+html,body{margin:0;overflow:hidden;background:#09191e;color:#fff;font-family:system-ui,'Noto Sans KR',sans-serif}
 #world{display:block;width:100vw;height:100vh;outline:0}
 #arrival{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:end;justify-content:space-between;padding:7vw;background:radial-gradient(ellipse at 80% 42%,#ffdbac55 0%,transparent 45%),linear-gradient(#204458,#80abb0 36%,#ffbc91 55%,#366974 55.2%,#112f3a 68%,#071d26);pointer-events:none}
 #arrival[hidden],#engine-panel[hidden],#metrics[hidden],#faults:empty{display:none}
@@ -26,7 +29,7 @@ html,body{margin:0;overflow:hidden;background:#09191e;color:#fff;font-family:sys
 </head>
 <body>
 <canvas id="world" tabindex="0"></canvas>
-<div id="arrival"><span class="ps-imprint"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-label="Meridian" fill="currentColor"><path d="M48 1 41 31 48 39 52 39 59 31 52 1Z M48 99 41 69 48 61 52 61 59 69 52 99Z M39 13C21 17 14 34 2 44L19 40Q27 27 36 25Z M61 87C79 83 86 66 98 56L81 60Q73 73 64 75Z M61 13C75 16 88 29 98 44L75 50 58 41 64 33 76 39Q70 28 64 25Z M39 87C25 84 12 71 2 56L25 50 42 59 36 67 24 61Q30 72 36 75Z M50 43 57 50 50 57 43 50Z"/></svg>MERIDIAN</span><div><h1>Port Solana</h1><div id="loadline"><i></i></div><small id="stage">Approaching the coast</small></div><small id="percent">0%</small></div>
+<div id="arrival"><span class="ps-imprint"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-label="Meridian" fill="currentColor"><path d="M48 1 41 31 48 39 52 39 59 31 52 1Z M48 99 41 69 48 61 52 61 59 69 52 99Z M39 13C21 17 14 34 2 44L19 40Q27 27 36 25Z M61 87C79 83 86 66 98 56L81 60Q73 73 64 75Z M61 13C75 16 88 29 98 44L75 50 58 41 64 33 76 39Q70 28 64 25Z M39 87C25 84 12 71 2 56L25 50 42 59 36 67 24 61Q30 72 36 75Z M50 43 57 50 50 57 43 50Z"/></svg>MERIDIAN</span><div><h1>Port Solana</h1><div id="loadline"><i></i></div><small id="stage">해안에 접근 중</small></div><small id="percent">0%</small></div>
 <pre id="metrics" hidden></pre><div id="engine-panel" hidden></div><div id="faults"></div>
 <script type="module" src="./src/main.js"></script>
 </body>
