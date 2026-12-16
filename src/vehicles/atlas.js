@@ -41,9 +41,9 @@ export function atlas(){
   text('SUNCALL',567,432,115,ink);text('S O L A N A    •    C A B    C O',562,481,38,ink);
   fill(sea,0,512,1024,256);stripe([0,545,460,735,1024,613,1024,768,0,768],ink);
   stripe([0,627,371,740,1024,661,1024,689,338,757,0,668],sun);
-  text('SOLANA TRANSIT',530,646,87,snow);
+  text('솔라나 교통',530,646,87,snow);
   fill(sun,0,768,384,128);text('TAXI',192,873,110,ink);
-  fill('#161a18',384,768,640,128);text('09  SEABREEZE',705,860,75,'#ffb739','monospace');
+  fill('#161a18',384,768,640,128);text('09  시브리즈',705,860,75,'#ffb739','monospace');
   for(let i=0;i<128;i+=5)fill('rgba(0,0,0,.4)',384,768+i,640,2);
   fill('#191b1e',0,896,128,128);
   text('C O R I S T A',64,913,17,'#35373a');
@@ -61,9 +61,9 @@ export function atlas(){
     const y=i*100;
     fill(ink,1024,y,224,100);fill('#f0eee4',1028,y+4,216,92);
     round(1138,y+48,33,'#e5bd78');fill('#92c3b6',1029,y+77,214,17);
-    text('PORT SOLANA',1136,y+21,18,sea);
+    text('포트 솔라나',1136,y+21,18,sea);
     text(String.fromCharCode(66+i,90-i,71+(i*7)%15)+' '+(130+83*i),1136,y+70,47,ink,'monospace');
-    text('THE SUN COAST',1136,y+91,14,ink);
+    text('태양의 해안',1136,y+91,14,ink);
   }
   const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
   return map;

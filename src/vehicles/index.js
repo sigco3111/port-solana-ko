@@ -12,7 +12,7 @@ import {fleetRenderer} from './render.js';
 export default {
   name:'vehicles',
   async init(game){
-    game.loading.progress('vehicles',0,'Assembling airframes');
+    game.loading.progress('vehicles',0,'기체 조립 중');
     const list=[],renderer=fleetRenderer(game),effects=exhaust(game);
     let next=0;
     const api=game.vehicles={list,chase:flightView(game,list),types,stats:renderer.stats,trains:[],pods:[],
@@ -81,7 +81,7 @@ export default {
     }
     renderer.finishBaking();
     api.trains=trains(game,api.spawn);
-    game.loading.progress('vehicles',1,'Air traffic ready');
+    game.loading.progress('vehicles',1,'항공 교통 준비 완료');
   },
   update(dt,game){
     if(!(dt>0)||game.state==='paused'||game.state==='map'||game.debug?.photo)return;

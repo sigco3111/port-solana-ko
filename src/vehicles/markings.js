@@ -1,22 +1,22 @@
 import * as T from 'three';
 import {drawSigil} from '../ui/meridian.js';
 const signs={
- skimmer:['K   /   07','SIROCCO    •    VECTORED LIFT','#f08030'],
- family_pod:['CALA   V','UNIVERSAL  •  FIVE SEATS','#80ccc3'],
- cruiser:['I O N E','SABLE    •    LONG RANGE','#c9a373'],
- air_taxi:['R E L A Y','AIR TAXI    /    018','#ffb12f'],
- hauler:['H   /   08','GANTRY   •   PORT FREIGHT','#ed772f'],
+ skimmer:['K   /   07','시로코    •    벡터드 리프트','#f08030'],
+ family_pod:['CALA   V','유니버설  •  5인승','#80ccc3'],
+ cruiser:['I O N E','세이블    •    장거리','#c9a373'],
+ air_taxi:['R E L A Y','에어 택시    /    018','#ffb12f'],
+ hauler:['H   /   08','갠트리   •   항만 화물','#ed772f'],
  air_bus:['17   LUMEN','BAY   /   SPIRES    EXPRESS','#1ca698'],
- medevac:['V I G I L','MEDICAL   RESPONSE    03','#dbfa3e'],
+ medevac:['V I G I L','의료   대응    03','#dbfa3e'],
  interceptor:['MERIDIAN','AIRSPACE   /   094','#ffb86f'],
- hover_pod:['STEP','AUTONOMOUS    006','#67beb8'],
- bike:['LARK','LIFT SERIES    22','#ed692e'],
- courier:['04','PRIORITY    ROUTE','#ffbe39'],
+ hover_pod:['STEP','자율    006','#67beb8'],
+ bike:['LARK','리프트 시리즈    22','#ed692e'],
+ courier:['04','우선    노선','#ffbe39'],
  observer:['M    074','OBSERVATION','#c2f4ee'],
  heavy_lift:['ATLAS','PORT   /   68','#ffb132'],
- maglev:['S P I N E','NORTH  /  EXPRESS   030','#e37d49'],
+ maglev:['S P I N E','북쪽  /  급행   030','#e37d49'],
  service:['D   02   /   LH','ACCESS   PANEL      03 - 874','#f5ae48'],
- exit:['RESCUE','MANUAL   RELEASE','#eb7231']
+ exit:['RESCUE','수동   해제','#eb7231']
 };
 const names=Object.keys(signs);
 export function marking(t){
