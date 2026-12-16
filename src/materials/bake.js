@@ -151,7 +151,7 @@ export async function bake(game,reuse=null) {
     sets[id]={map,normalMap,ormMap};
     const count=targets.length/2;
     if(performance.now()-last>24||count%8===0){
-      if(!reuse)game.loading.progress('materials',count/families.length*.87,'Baking surfaces '+count+'/'+families.length);
+      if(!reuse)game.loading.progress('materials',count/families.length*.87,'표면 베이킹 '+count+'/'+families.length);
       await game.yieldFrame();
       last=performance.now();
     }

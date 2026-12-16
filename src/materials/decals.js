@@ -131,9 +131,9 @@ function paintAtlas(rand) {
           g.lineTo(156,128);g.lineTo(-156,128);g.fill();
         }
         g.fillStyle='#f4e6c7';g.textAlign='center';g.font='900 61px sans-serif';
-        g.fillText(alt?'MIRAMARÉ':'ORA BAY',0,-131,295);
-        g.font='bold 28px sans-serif';g.fillText(alt?'SOLANA LIVE':'LOW TIDE SETS',0,164,289);
-        g.font='15px sans-serif';g.fillText(alt?'NIGHT SWIM   /   FRI  10 PM':'SUNSET CLUB   /   SAT  07 PM',0,189,274);
+        g.fillText(alt?'미라마레':'오라 베이',0,-131,295);
+        g.font='bold 28px sans-serif';g.fillText(alt?'솔라나 라이브':'로우 타이드 세트',0,164,289);
+        g.font='15px sans-serif';g.fillText(alt?'나이트 스윔   /   금  밤 10시':'선셋 클럽   /   토  저녁 7시',0,189,274);
         g.globalCompositeOperation='destination-out';
         for(let j=0;j<480;j++)dot((rand()-.5)*337,(rand()-.5)*445,rand()**5*4,'#bbb7');
         for(let j=0;j<73;j++)dot(rand()>.5?-171:171,(rand()-.5)*445,rand()**3*12,'#000');
@@ -167,9 +167,9 @@ function paintAtlas(rand) {
         g.fillStyle='#cfc6a4';g.fillRect(-171,-221,342,442);
         g.fillStyle=alt?'#ae4051':'#1c5650';g.fillRect(-160,-210,320,420);
         for(let j=0;j<6;j++)dot(8*j-23,14-j*7,119-15*j,j%2?'#242130':alt?'#f3ad83':'#dba753',.68,-.49);
-        g.textAlign='center';g.fillStyle='#f7ddae';g.font='900 67px sans-serif';g.fillText(alt?'MALVA':'MANGLE',0,-131,299);
-        g.font='bold 33px sans-serif';g.fillText(alt?'VINYL NIGHT':'FIESTA DEL SOL',0,135,294);
-        g.font='bold 20px sans-serif';g.fillText(alt?'SALA 8   /   10 PM':'SÁBADO   •   6 PM',0,175);
+        g.textAlign='center';g.fillStyle='#f7ddae';g.font='900 67px sans-serif';g.fillText(alt?'말바':'맹글',0,-131,299);
+        g.font='bold 33px sans-serif';g.fillText(alt?'바이닐 나이트':'태양의 축제',0,135,294);
+        g.font='bold 20px sans-serif';g.fillText(alt?'살라 8   /   밤 10시':'토요일   •   저녁 6시',0,175);
         g.globalCompositeOperation='destination-out';
         for(let j=0;j<92;j++){
           const x=rand()>.5?170:-170;

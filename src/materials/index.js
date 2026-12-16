@@ -29,9 +29,9 @@ export default {
   name:'materials',
   async init(game) {
     const start=performance.now();
-    game.loading.progress('materials',0,'Mixing pigments');
+    game.loading.progress('materials',0,'안료 혼합 중');
     const library=await bake(game);
-    game.loading.progress('materials',.9,'Furnishing windows');
+    game.loading.progress('materials',.9,'창문 장식 중');
     const rooms=roomAtlas(game.rng('materials:interiors'));
     const canvas=cloth(game),fixtures=hardware(game);
     const marks=decals(game,library);
@@ -119,7 +119,7 @@ export default {
       const {showroom}=await import('./showroom.js');
       showroom(game);
     }
-    game.loading.progress('materials',1,'Surface library ready');
+    game.loading.progress('materials',1,'표면 라이브러리 준비 완료');
   },
   lateUpdate(dt,game){game.materials.dressing?.refresh();game.materials.future.bedsNear.update();}
 };

@@ -315,7 +315,7 @@ export function dressing(g,batch){
     if(!enabled){mesh.visible=false;return;}
     lastX=Infinity;refresh();
   }
-  const releaseButton=g.debug.addToggle('Street dressing',()=>setEnabled(!enabled));
+  const releaseButton=g.debug.addToggle('거리 장식',()=>setEnabled(!enabled));
   const toggle=g.debug.panel.lastElementChild;
   toggle?.setAttribute('aria-pressed',String(enabled));
   const releaseReady=g.events.on('ready',()=>{
