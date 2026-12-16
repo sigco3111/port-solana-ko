@@ -11,6 +11,14 @@
 
 최신 데스크톱 Chrome 또는 Edge, 최근 세대 외장 GPU 권장. 첫 로딩은 도시 생성과 셰이더 컴파일로 약 25초 정도 걸립니다.
 
+## 스크린샷
+
+| HUD (모바일) | 일시정지 메뉴 (모바일) | 로딩 화면 (모바일) |
+|---|---|---|
+| ![HUD](docs/screenshots/hud-mobile.png) | ![일시정지](docs/screenshots/pause-mobile.png) | ![로딩](docs/screenshots/loading-mobile.png) |
+
+인게임 도시 전경 스크린샷은 GitHub Pages 배포 후 추가 예정입니다.
+
 ## 수록 내용
 
 - **11개 구역.** 3.2km 코어, 스파이어 마천루와 스카이브리지, 녹색 테라스, 오래된 데코 양식의 헤리티지 구역,
