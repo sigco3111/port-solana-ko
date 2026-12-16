@@ -1,93 +1,105 @@
-# Port Solana — 10 000 CE
+# 포트 솔라나 — 기원 10,000년 (한국어판)
 
-An open-world city game that runs in the browser, set in the year 10,000 under the watch of MERIDIAN, an
-artificial superintelligence. Everything you see is generated in code at load time: no downloaded models,
-textures, or AI-generated assets.
+> 이 저장소는 [RezAIT00/port-solana](https://github.com/RezAIT00/port-solana)의 **비공식 한국어 번역 포크**입니다.
+> 원작자가 아니며, 게임 내 텍스트만 한국어로 번역했습니다. 원문 README는 [README.en.md](README.en.md)를 참고하세요.
 
-**▶ Play it:** https://rezait00.github.io/port-solana/
+브라우저에서 실행되는 오픈월드 도시 게임. 기원 10,000년, 초지능 AI **메리디안(MERIDIAN)**이 관리하는
+해안 도시 포트 솔라나를 배경으로 합니다. 보이는 모든 것(모델, 텍스처, 사운드)이 로딩 시점에 코드로
+생성됩니다. 다운로드되는 에셋이 없습니다.
 
-**🎬 Videos:** [City Tour (90 s)](https://github.com/RezAIT00/port-solana/releases/download/v1.0/Port-Solana-Tour.mp4) ·
-[Trailer (60 s)](https://github.com/RezAIT00/port-solana/releases/download/v1.0/Port-Solana-Trailer.mp4)
+**▶ 원작 플레이:** https://rezait00.github.io/port-solana/
 
-Best in desktop Chrome or Edge with a recent dedicated GPU. The first load takes about 25 seconds while the
-city is generated and the shaders compile.
+최신 데스크톱 Chrome 또는 Edge, 최근 세대 외장 GPU 권장. 첫 로딩은 도시 생성과 셰이더 컴파일로 약 25초 정도 걸립니다.
 
-## What's in it
+## 수록 내용
 
-- **11 districts.** The 3.2 km Core, the Spires skyscrapers and skybridges, the green Terraces, the old deco
-  Heritage Quarter, Lumen Bay marinas, the Maglev Spine, the Groves, the Holo Arts District, the Orbital Port,
-  the Wild ruins and the Pelagic Expanse.
-- **Traffic and people.** Tiered sky lanes of flying cars, air buses and a maglev. Citizens and androids,
-  delivery robots, and a 20,000-drone murmuration.
-- **MERIDIAN everywhere.** Compliance levels, a city-wide barrier dome, holographic projections, AR tags and
-  a neural link.
-- **A full orbital launch.** Ignition, rolling steam, tower clearance and an ascent visible across the bay.
-- **Living environment.** Full day/night cycle, rain, storms with lightning and thunder, a bioluminescent
-  beach, fountains, an ocean, and the orbital ring in the night sky.
+- **11개 구역.** 3.2km 코어, 스파이어 마천루와 스카이브리지, 녹색 테라스, 오래된 데코 양식의 헤리티지 구역,
+  루멘 베이 마리나, 마그레브 스파인, 그로브, 홀로 아츠 구역, 궤도 항구, 와일드 폐허, 펠라직 바다.
+- **교통과 사람들.** 층별로 나뉜 하늘 차선의 비행 자동차, 에어 버스, 마그레브. 시민과 안드로이드,
+  배달 로봇, 2만 대의 드론 군집.
+- **어디에나 있는 메리디안.** 순응도 단계, 도시 전체를 덮는 장벽 돔, 홀로그램 투사, AR 태그, 뉴럴 링크.
+- **완전한 궤도 발사.** 점화, 솟구치는 증기, 타워 이탈, 만 건너에서 보이는 상승.
+- **살아있는 환경.** 완전한 낮/밤 주기, 비, 번개와 천둥을 동반한 폭풍, 생물발광 해변, 분수, 바다,
+  밤하늘의 궤도 링.
+- **스토리 미션 4장.** 기억 기록관 알바와 함께 메리디안의 감시를 피해 기억 조각을 옮기는 연쇄 미션.
 
-## Controls
+## 조작법
 
-| On foot | Flying | General |
+| 도보 | 비행 | 공통 |
 |---|---|---|
-| WASD move | W / S throttle | Mouse look |
-| Shift sprint | A / D bank | C camera distance |
-| Space jump / vault | Space / Ctrl climb / descend | U AR tags (hold to scan) |
-| F / Enter enter vehicle | H hover hold | M city map |
-| Mouse 1 / 2 attack / aim | L lights | I neural link |
-| R reload, Q / E, 1–5 equipment | Tab radio | T / Shift+T time ±1 h, Y weather |
-| G start job | F / Enter leave vehicle | F2 photo mode, P / Esc pause (lists all controls) |
+| WASD 이동 | W / S 스로틀 | 마우스 시점 |
+| Shift 달리기 | A / D 선회 | C 카메라 거리 |
+| Space 점프 / 넘기 | Space / Ctrl 상승 / 하강 | U AR 태그 (길게 눌러 스캔) |
+| F / Enter 차량 탑승 | H 호버 유지 | M 도시 지도 |
+| 마우스 1 / 2 공격 / 조준 | L 라이트 | I 뉴럴 링크 |
+| R 재장전, Q / E, 1–5 장비 | Tab 라디오 | T / Shift+T 시간 ±1시간, Y 날씨 |
+| G 일 시작 | F / Enter 차량 내리기 | F2 포토 모드, P / Esc 일시정지 (전체 조작법 표시) |
 
-## Performance
+터치와 게임패드도 지원합니다.
 
-Measured on an RTX 5090 at 1920×1080, High quality, dynamic resolution off:
+## 한글화 내역
 
-| Test | Average fps | 1% low |
-|---|---:|---:|
-| Seabreeze drive (1,374 m at 82 km/h) | 151 | 75 |
-| Night rain street | 129 | 73 |
-| Downtown aerial | 221 | 99 |
+게임의 한국어판을 위해 다음 범위를 번역했습니다. 원작의 파일 구조와 ID, 저작 표기는 그대로 유지했습니다.
 
-## Run from source
+- **UI 전체** (`src/ui/`): 일시정지 메뉴, 설정(그래픽/오디오/인터페이스/키 설정), 조작법, 크레딧,
+  도시 지도, 뉴럴 링크 휴대폰(연락처/메시지), HUD, AR 태그, 로딩 화면.
+- **메리디안 방송** (`src/ui/content.js`): 포부장 프로클라메이션 60종, 상점 브랜드 30종과 태그라인,
+  유물 안내판 18종, 항공 관제(ATC) 교신, 감시병 대사.
+- **스토리와 미션** (`src/gameplay/`): 4장의 미션 제목·오프닝·목표·보상 안내, 경보 단계 안내,
+  해킹/재연결 메시지, 무기 이름, 픽업 토스트.
+- **도시 지명**: 구역(헤리티지 구역, 루멘 베이, 스파이어, 코어 구역, 테라스, 홀로 아츠 구역, 궤도 항구,
+  그로브, 마그레브 스파인, 와일드, 펠라직 바다), 랜드마크, 도로명 전체(케스트렐 대로, 카예 마리솔,
+  오로라 애비뉴 등 90여 개).
+- **월드 내 사이니지**: 상점 간판(상호 + 업종), 호텔/건물 표기, 고속도로 안내 표지(한글은 폰트 렌더링으로
+  대체 — 원작은 라틴 전용 스트로크 폰트), 버스 정류장·주차 금지·일방통행 등 규제 표지, 차량 리버리,
+  마그레브 역 표지, 비치 사인, 포스터/전단지, 카페 메뉴판.
+- **라디오와 음성**: 방송국 4개(아포지, 더 위브, 하달 블루, 모스 라디오), 장르·DJ 표기.
+  파사드 헤드라인의 포먼트 음성 합성은 원작의 영어 발음 스코어를 ID 기준으로 유지했습니다
+  (한국어 발음 합성은 지원되지 않음).
+- **속도계**: MPH → km/h로 단위 변환(계수 2.2369 → 3.6).
+- **한글 폰트**: Noto Sans KR(Google Fonts) 추가 및 폰트 스택 보강.
 
-The game is plain ES modules plus a vendored three.js r187, so any static file server works:
+### 번역하지 않은 것
+
+- 고유명사: 포트 솔라나, 메리디안, 인물 이름(알바, 니코, 루즈, 렌, 이네스), 차량/함선 모델명의 브랜드 표기 일부.
+- 코드, 주석, 내부 오브젝트/머티리얼 이름, 디버그 도구 문자열, `sandbox/`, `docs/`의 개발 문서.
+
+## 소스에서 실행
+
+일반 ES 모듈과 벤더된 three.js r187만 사용하므로 정적 파일 서버면 됩니다:
 
 ```sh
-npx serve .          # or: python -m http.server
-# open http://localhost:3000/ (or :8000)
+npx serve .          # 또는: python -m http.server
+# http://localhost:3000/ (또는 :8000) 접속
 ```
 
-To build the single-file release (`dist/PortSolana.html`):
+단일 파일 릴리스 빌드(`dist/PortSolana.html`):
 
 ```sh
 npm install
 npm run build
 ```
 
-Useful URL parameters: `?perf=1` (frame stats), `?quality=ultra|high|medium|low`, `?shot=<name>` (jump to a
-bookmarked camera, e.g. `sky_lanes_dusk`, `holo_market_night`, `orbital_port_launch`).
+유용한 URL 파라미터: `?perf=1`(프레임 통계), `?quality=ultra|high|medium|low`,
+`?shot=<이름>`(북마크 카메라로 이동, 예: `sky_lanes_dusk`, `holo_market_night`, `orbital_port_launch`).
 
-## Layout
+## 기술 스택과 구조
 
-| Path | Contents |
+| 경로 | 내용 |
 |---|---|
-| `src/core`, `src/render` | Engine: loop, input, streaming, LOD, HDR post chain, profiler |
-| `src/env` | Sky, clouds, weather, day/night, orbital ring |
-| `src/materials` | Procedural PBR materials |
-| `src/world` | City layout, roads and buildings |
-| `src/nature` | Ocean, palms, foliage, fountains, ruins |
-| `src/vehicles` | Flying cars, air buses, maglev |
-| `src/characters` | Citizens, androids, wardrobe |
-| `src/gameplay` | Missions, AI, launch, VFX |
-| `src/ui`, `src/audio` | HUD, map, menus, procedural audio and radio |
-| `docs/` | Architecture contract, art bible, 10,000 CE direction, area briefs |
-| `tools/` | Build, screenshot and benchmark harness (Playwright) |
-| `dist/PortSolana.html` | The release build |
+| `src/core`, `src/render` | 엔진: 루프, 입력, 스트리밍, LOD, HDR 포스트 체인, 프로파일러 |
+| `src/env` | 하늘, 구름, 날씨, 주야간 전환, 궤도 링 |
+| `src/materials` | 절차적 PBR 재질 |
+| `src/world` | 도시 배치, 도로, 건물 |
+| `src/nature` | 바다, 야자, 식생, 분수, 폐허 |
+| `src/vehicles` | 비행 자동차, 에어 버스, 마그레브 |
+| `src/characters` | 시민, 안드로이드, 의상 |
+| `src/gameplay` | 미션, AI, 발사, VFX |
+| `src/ui`, `src/audio` | HUD, 지도, 메뉴, 절차적 오디오와 라디오 |
 
-## How it was made
+three.js r187은 MIT 라이선스(`vendor/three/LICENSE`). 그 외 모든 아트, 지오메트리, 재질, 오디오는 절차적 생성물입니다.
 
-Port Solana was built by ten GPT-6.3 Astra coding agents, each owning one area of the game. Claude Opus 5.5
-orchestrated them: it wrote the briefs, reviewed every round against screenshots and benchmarks, and sent
-work back until it met the photoreal and 60 fps bar. All art, geometry, materials and audio are procedural.
+## 라이선스 안내
 
-three.js is © its authors and MIT licensed (`vendor/three/LICENSE`). The local r187 patch is documented in
-`tools/three-r187.patch`.
+원작 저장소에는 LICENSE 파일이 없습니다(저작권은 원작자에게 있습니다). 이 번역 포크는 원작자가 삭제 또는
+비공개를 요청하면 비공개로 전환합니다.
