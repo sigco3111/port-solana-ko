@@ -3,11 +3,11 @@ import {clamp,d2,point} from './common.js';
 import {propFactory} from './props.js';
 
 const slots=[
-  ['fists','Hands',0,0,.47,0,18,1.88,0,1],
-  ['pulse','Pulse pistol',16,96,.238,.88,26,112,.006,1],
-  ['rail','Rail rifle',8,48,.55,1.17,49,192,.001,1],
-  ['plasma','Plasma launcher',5,35,.75,1.24,65,91,.009,1],
-  ['lance','Stun lance',22,88,.21,.94,12,64,.008,1]
+  ['fists','맨손',0,0,.47,0,18,1.88,0,1],
+  ['pulse','펄스 권총',16,96,.238,.88,26,112,.006,1],
+  ['rail','레일 소총',8,48,.55,1.17,49,192,.001,1],
+  ['plasma','플라스마 발사기',5,35,.75,1.24,65,91,.009,1],
+  ['lance','스턴 랜스',22,88,.21,.94,12,64,.008,1]
 ];
 const up=new T.Vector3(0,1,0);
 export function createWeapons(game) {

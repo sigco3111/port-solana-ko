@@ -8,12 +8,12 @@ import {wardenBarks} from '../ui/content.js';
 const up=new T.Vector3(0,1,0),ray=new T.Vector3(),tmp=new T.Vector3(),eye=new T.Vector3();
 const tone=new T.Color(),white=new T.Color(1,1,1);
 const calls=[
- 'Transit restrictions have been lifted.',
- 'Citizen, an observer has been assigned to you.',
- 'Wardens are en route. Remain where you are.',
- 'Intercept flight has entered the district.',
- 'An Arbiter is assuming control.',
- 'This district is sealed. Aerial transit is suspended.'
+ '통행 제한이 해제되었습니다.',
+ '시민, 옵저버가 당신에게 배정되었습니다.',
+ '감시병이 출동했습니다. 그 자리에 머무르세요.',
+ '요격 편대가 구역에 진입했습니다.',
+ '중재자가 통제를 인계받습니다.',
+ '이 구역은 봉쇄되었습니다. 항공 통행이 중단됩니다.'
 ];
 function barriers(game,api){
   const field=cordon(game,api),{walls,gates}=field;
@@ -165,7 +165,7 @@ function interactions(game,api,observers,report){
     report('link',1,true);
     // The local override outlives the synchronized network display.
     if(kind==='facade')game.materials?.future?.announce?.({text,duration:8});
-    game.ui?.toast?.(kind==='facade'?'Display rewritten':kind==='pod'?'Pod access granted':'Observer disconnected',2);
+    game.ui?.toast?.(kind==='facade'?'디스플레이 변경됨':kind==='pod'?'포드 접근 허가됨':'옵저버 연결 해제됨',2);
   }
   function update(dt,override){
     age+=dt;
@@ -177,7 +177,7 @@ function interactions(game,api,observers,report){
       recheck=age+.2;
       hack.target=choose();
       hack.kind=hack.target?.spec?'pod':hack.target?.kind||'';
-      hack.label=({pod:'Hover pod',facade:'Smart façade',observer:'Observer drone'})[hack.kind]||'';
+      hack.label=({pod:'호버 포드',facade:'스마트 파사드',observer:'옵저버 드론'})[hack.kind]||'';
     }
     if(!pressed||!hack.target||hack.target.destroyed||hack.target.spec&&!game.vehicles.list.includes(hack.target)||
         game.player.position.distanceToSquared(hack.target.position)>27**2){
@@ -273,7 +273,7 @@ export function createAuthority(game,api){
     reported.set(reason,clock);contact=clock;nextDrop=clock+7.8;lastSeen.copy(p.position);
     if(reason==='airspace'){
       breachUntil=Math.min(clock+38,Math.max(breachUntil,clock+7.8)+8);
-      announce('Passage recorded. The district will remain sealed.');
+      announce('통행이 기록되었습니다. 구역은 봉쇄 상태를 유지합니다.');
     }
     setLevel(level+amount);
   }
@@ -413,7 +413,7 @@ export function createAuthority(game,api){
     if(p.vehicle)p.exitVehicle?.(true);p.controlsEnabled=false;
     if(reason==='custody')p.character.play('hands_up');else p.character.ragdoll?.(new T.Vector3(0,1,-.6));
     game.events.emit('player:died',{reason});
-    game.ui?.bigMessage?.(reason==='custody'?'Link suspended':'Signal lost','Meridian recovery');
+    game.ui?.bigMessage?.(reason==='custody'?'링크 정지됨':'신호 상실','메리디안 복구');
     api.missions?.fail?.(reason);setLevel(0);
   }
   function recover(){
@@ -422,7 +422,7 @@ export function createAuthority(game,api){
     const fee=Math.min(p.money||0,station?155:95);adjustMoney(game,-fee);
     p.respawn?.({x:addr.x,y:land(game,addr.x,addr.z),z:addr.z,heading:0});
     p.armor=0;p.health=100;p.controlsEnabled=true;down=null;reported.clear();
-    game.ui?.toast?.('Reconnection fee  −'+fee,3);game.events.emit('player:respawned',{station});
+    game.ui?.toast?.('재연결 비용  −'+fee,3);game.events.emit('player:respawned',{station});
   }
   function update(dt){
     clock+=dt;if(!p||game.state!=='playing')return;

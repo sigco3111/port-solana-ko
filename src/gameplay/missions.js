@@ -3,14 +3,14 @@ import {adjustMoney,d2,heading,land,point,seedOf,sample} from './common.js';
 import {createBeacon,pickupFactory} from './markers.js';
 
 const chapters=[
-  {id:'negatives',title:'Ghost Archive',reward:375,seconds:145,
-    opening:'Alba  /  Meridian just sealed the archive. I hid a memory shard inside.'},
-  {id:'causeway',title:'Westbound',reward:650,seconds:190,
-    opening:'Alba  /  The observers saw us. Bring the shard to my lab in the Spires.'},
-  {id:'proof',title:'Split Signal',reward:890,seconds:245,
-    opening:'Alba  /  The last copy is at the Orbital Port. Wardens are closing in.'},
-  {id:'firstlight',title:'First Light',reward:1250,seconds:300,
-    opening:'Alba  /  Our transmitter is on the old coast. We have one chance to broadcast.'}
+  {id:'negatives',title:'유령 기록보관소',reward:375,seconds:145,
+    opening:'알바  /  메리디안이 방금 기록보관소를 봉인했어요. 안에 기억 조각을 숨겨 두었어요.'},
+  {id:'causeway',title:'서쪽으로',reward:650,seconds:190,
+    opening:'알바  /  옵저버가 우리를 봤어요. 조각을 스파이어의 제 연구실로 가져와 주세요.'},
+  {id:'proof',title:'분리된 신호',reward:890,seconds:245,
+    opening:'알바  /  마지막 사본이 궤도 항구에 있어요. 감시병들이 좁혀 오고 있어요.'},
+  {id:'firstlight',title:'첫 빛',reward:1250,seconds:300,
+    opening:'알바  /  송신기가 옛 해안에 있어요. 방송할 기회는 한 번뿐이에요.'}
 ];
 const key='port-solana.story.v1';
 function readSave(game){
@@ -113,14 +113,14 @@ export function createMissions(game){
   function collect(o){
     if(o.kind==='health'&&p.health>=100||o.kind==='armor'&&p.armor>=100)return false;
     let msg;
-    if(o.kind==='health'){p.health=Math.min(100,p.health+55);msg='First aid'}
-    else if(o.kind==='armor'){p.armor=Math.min(100,p.armor+55);msg='Protective vest'}
+    if(o.kind==='health'){p.health=Math.min(100,p.health+55);msg='응급 처치'}
+    else if(o.kind==='armor'){p.armor=Math.min(100,p.armor+55);msg='방호 조끼'}
     else if(o.kind==='ammo'){
       for(const w of api.weapons.list)if(w.capacity)w.ammo=Math.min(w.capacity*12,w.ammo+w.capacity*2);
-      msg='Ammunition';
+      msg='탄약';
     }else{
       const amount=(o.kind==='package'?175:55)*o.amount;
-      adjustMoney(game,amount);msg=(o.id?'Hidden parcel':'Cash')+'  +$'+amount;
+      adjustMoney(game,amount);msg=(o.id?'숨겨진 소포':'현금')+'  +$'+amount;
     }
     if(o.id){collected.add(o.id);persist()}
     game.ui?.toast?.(msg,2.25);game.audio?.play?.('ui');return true;
@@ -135,10 +135,10 @@ export function createMissions(game){
     const story=chapters[chapter];
     current={...story,remaining:story.seconds,step:0};markers.length=0;prompt=false;
     game.ui?.subtitle?.(story.opening,5.8);game.events.emit('mission:start',current);
-    if(chapter===0)objective(0,'Board a flyer or a hover pod',null);
-    if(chapter===1)objective(0,'Head west over Lumen Bay',bridge,14);
-    if(chapter===2)objective(0,'Reach the Orbital Port loading bays',port,12);
-    if(chapter===3)objective(0,'Return to the Heritage Quarter',keyApproach,16);
+    if(chapter===0)objective(0,'비행체 또는 호버 포드에 탑승하세요',null);
+    if(chapter===1)objective(0,'루멘 베이 위로 서쪽으로 향하세요',bridge,14);
+    if(chapter===2)objective(0,'궤도 항구 하역장으로 가세요',port,12);
+    if(chapter===3)objective(0,'헤리티지 구역으로 돌아가세요',keyApproach,16);
     return true;
   }
   function finish(){
@@ -146,17 +146,17 @@ export function createMissions(game){
     releaseContact();
     const story=current;adjustMoney(game,story.reward);
     current=null;chapter++;unlock=clock+3;showStart();persist();removeRivals();
-    game.ui?.setObjective?.('');game.ui?.bigMessage?.(story.title,'Delivered   +$'+story.reward);
+    game.ui?.setObjective?.('');game.ui?.bigMessage?.(story.title,'전달 완료   +$'+story.reward);
     game.audio?.play?.('success');game.events.emit('mission:complete',story);
-    if(chapter===4)game.ui?.subtitle?.('Alba  /  The transmission is live. The city remembers now.',6);
+    if(chapter===4)game.ui?.subtitle?.('알바  /  송신이 시작됐어요. 이제 도시가 기억할 거예요.',6);
   }
   function fail(reason='timeout'){
     if(!current)return;
     releaseContact();
     const story=current;current=null;removeRivals();showStart();unlock=clock+3;
     game.ui?.setObjective?.('');game.audio?.play?.('fail');
-    if(reason==='contact')game.ui?.bigMessage?.('Contact lost','Return to the meeting point to try again');
-    if(reason==='timeout')game.ui?.bigMessage?.('Deadline missed','Return to the meeting point to try again');
+    if(reason==='contact')game.ui?.bigMessage?.('연락 두절','만남 장소로 돌아가 다시 시도하세요');
+    if(reason==='timeout')game.ui?.bigMessage?.('시간 초과','만남 장소로 돌아가 다시 시도하세요');
     game.events.emit('mission:failed',{...story,reason});
   }
   function ambush(){
@@ -167,7 +167,7 @@ export function createMissions(game){
       c.equip(api.weapons.model('lance'));rivals.push({c,next:clock+2+i*.8});
     }
     api.weapons.select('pulse');
-    game.ui?.subtitle?.('Alba  /  Three of them by the loading bays. My courier needs a way out.',4.8);
+    game.ui?.subtitle?.('알바  /  하역장 옆에 셋이 있어요. 제 운반원이 빠져나갈 길이 필요해요.',4.8);
   }
   function fight(){
     let alive=0;
@@ -176,7 +176,7 @@ export function createMissions(game){
       alive++;
       api.encounters.animate(a.c,p.position,clock>a.next);
     }
-    if(!alive)objective(2,'Collect the shard from the courier',quay,4.2);
+    if(!alive)objective(2,'운반원에게서 조각을 회수하세요',quay,4.2);
   }
   function advance(dt){
     const s=current;
@@ -187,22 +187,22 @@ export function createMissions(game){
     const near=s.target&&d2(p.position,s.target)<s.radius*s.radius&&Math.abs(p.position.y-s.target.y)<4;
     switch(chapter){
       case 0:
-        if(!s.step&&p.vehicle)objective(1,'Reach the Heritage Archive',toClub,11);
-        else if(s.step===1&&near&&p.vehicle){objective(2,'Meet Alba on the sidewalk',club,3.3);game.ui?.subtitle?.('Alba  /  I’m outside. Set down on the boulevard.',4)}
+        if(!s.step&&p.vehicle)objective(1,'헤리티지 기록보관소로 가세요',toClub,11);
+        else if(s.step===1&&near&&p.vehicle){objective(2,'인도에서 알바를 만나세요',club,3.3);game.ui?.subtitle?.('알바  /  밖에 있어요. 대로변에 착륙해 주세요.',4)}
         else if(s.step===2&&near&&!p.vehicle)finish();break;
       case 1:
-        if(!s.step&&p.vehicle){api.meridian.report('mission');objective(1,'Cross Lumen Bay',bridge,14)}
-        else if(s.step===1&&near)objective(2,'Reach the Spires',centro,14);
-        else if(s.step===2&&near)objective(3,'Clear the alert and take the shard to Alba',studio,4.4);
+        if(!s.step&&p.vehicle){api.meridian.report('mission');objective(1,'루멘 베이를 건너세요',bridge,14)}
+        else if(s.step===1&&near)objective(2,'스파이어로 가세요',centro,14);
+        else if(s.step===2&&near)objective(3,'경보를 해제하고 조각을 알바에게 가져가세요',studio,4.4);
         else if(s.step===3&&near&&!api.meridian.level)finish();break;
       case 2:
-        if(!s.step&&near){ambush();objective(1,'Protect the courier at the loading bays',quay,5)}
+        if(!s.step&&near){ambush();objective(1,'하역장에서 운반원을 보호하세요',quay,5)}
         else if(s.step===1)fight();
         else if(s.step===2&&near&&!p.vehicle)finish();break;
       case 3:
-        if(!s.step&&near){objective(1,'Take the shard to the coastal transmitter',beach,4.2);game.ui?.subtitle?.('Alba  /  Look for the relay by the waterline.',4.5)}
+        if(!s.step&&near){objective(1,'조각을 해안 송신기로 가져가세요',beach,4.2);game.ui?.subtitle?.('알바  /  물가의 중계기를 찾으세요.',4.5)}
         else if(s.step===1&&near&&!p.vehicle&&!api.meridian.level)finish();
-        else if(s.step===1&&near&&api.meridian.level)s.objective='Clear the alert before the handoff';
+        else if(s.step===1&&near&&api.meridian.level)s.objective='전달 전에 경보를 해제하세요';
         break;
     }
     if(current&&Math.ceil(s.remaining)!==latestSecond){
@@ -242,7 +242,7 @@ export function createMissions(game){
     const v=p.vehicle;
     if(v&&v.wheels?.length&&v.speed>9&&v.wheels.every(w=>w.grounded===false))airtime+=dt;
     else{
-      if(v&&airtime>.68){const reward=Math.floor(airtime*80);adjustMoney(game,reward);game.ui?.toast?.('Air time   +$'+reward,2)}
+      if(v&&airtime>.68){const reward=Math.floor(airtime*80);adjustMoney(game,reward);game.ui?.toast?.('공중 체공   +$'+reward,2)}
       airtime=0;
     }
   }

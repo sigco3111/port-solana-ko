@@ -18,14 +18,14 @@ export default {
   name:'gameplay',
   async init(game) {
     const progress=(f,label)=>game.loading.progress('gameplay',f,label);
-    progress(.05,'Mapping traffic lanes');
+    progress(.05,'교통 차선 구성 중');
     const api=game.gameplay={traffic:createTraffic(game)};
     await game.yieldFrame();
-    progress(.4,'Opening the promenade');
+    progress(.4,'산책로 개방 중');
     api.stream=await streamPools(game);
     api.peds=createPeds(game);
     await game.yieldFrame();
-    progress(.68,'Lighting street effects');
+    progress(.68,'거리 효과 조명 중');
     api.vfx=createVFX(game);
     api.encounters=createEncounters(game);
     api.weapons=createWeapons(game);
@@ -39,7 +39,7 @@ export default {
     api.incidents=createIncidents(game,api);
     api.life=streetLife(game,api);
     registerShots(game,api);
-    progress(1,'City life');
+    progress(1,'도시 생활');
   },
   update(dt,game) {
     const a=game.gameplay;

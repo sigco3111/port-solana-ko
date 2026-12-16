@@ -76,8 +76,8 @@ export function streetProps(game,api){
   for(let i=-1;i<=1;i++)l.box(sea,0,3.544,i*1.54,26.8,.027,.082);
   box(ink,0,2.83,-.568,4.08,.709,.14);
   const station=bake('station');
-  sign(station,'SPINE 01',0,2.83,.67,3.71,'#e6fffb',brands[8]);
-  sign(station,'SPINE 01',0,2.83,-.67,3.71,'#e6fffb',brands[8]);station.children.at(-1).rotation.y=Math.PI;
+  sign(station,'스파인 01',0,2.83,.67,3.71,'#e6fffb',brands[8]);
+  sign(station,'스파인 01',0,2.83,-.67,3.71,'#e6fffb',brands[8]);station.children.at(-1).rotation.y=Math.PI;
   // Archival guide and delivery capsule.
   box(ink,0,.377,0,.28,.756,.28);
   box(pearl,0,.838,0,1.054,.544,.173,-.18);
@@ -86,7 +86,7 @@ export function streetProps(game,api){
   card.width=1024;card.height=512;
   const inkCard=card.getContext('2d'),topic=plaques[0];
   inkCard.fillStyle='#132b2f';inkCard.fillRect(0,0,1024,512);
-  drawSigil(inkCard,32,25,91,'#acffcf');drawType(inkCard,'HERITAGE   01',149,48,41);
+  drawSigil(inkCard,32,25,91,'#acffcf');drawType(inkCard,'헤리티지   01',149,48,41);
   drawType(inkCard,topic.title,33,158,54,'#ffdc97');
   inkCard.fillStyle='#e5f1f1';inkCard.font='400 40px "Segoe UI",sans-serif';
   let line='',row=286;
