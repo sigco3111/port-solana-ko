@@ -15,11 +15,11 @@ export default {
   name:'nature',
   async init(game) {
     const progress=(n,label)=>game.loading.progress('nature',n,label);
-    progress(.01,'Mapping tides');
+    progress(.01,'조수 측정 중');
     const group=new T.Group();group.name='Shore and vegetation';
     const sea=water(game,group);
     await game.yieldFrame();
-    progress(.32,'Growing palms');
+    progress(.32,'야자수 재배 중');
     const grove=new Grove(game,group);
     const foliage=nursery(game,grove);
     const ecology={skyClusters:0,ruinVines:0,kelp:0};
@@ -37,7 +37,7 @@ export default {
       else grove.add('palm'+k,x,y,z,yaw,s,height);
       game.physics.addCylinder({center:[x,y+1.9,z],halfHeight:2,radius:.225*(washingtonia?.799:s),tag:'tree'});
     }
-    progress(.53,'Planting avenues');
+    progress(.53,'가로수 심는 중');
     plantCity(game,grove,palm);
     if(city){
       grove.add('palm2',1126.183,1.762,19.588,2.512,1.198,1.161);
@@ -45,12 +45,12 @@ export default {
     }
     districtBeds(game,grove);
     await game.yieldFrame();
-    progress(.68,'Opening Starling Beach');
+    progress(.68,'스탈링 비치 개방 중');
     rand=game.rng('palms:strand');
     const paint=coastPrint(game);
     const dune=starlingBeach(game,grove,palm,paint,sea);
     await game.yieldFrame();
-    progress(.84,'Fitting out the marina');
+    progress(.84,'마리나 시설 설치 중');
     moorings(game,grove,paint,sea);
     rookeries(game,grove,paint);
     const x=(city?.beachStart(0)??1130)+14;
@@ -87,7 +87,7 @@ export default {
     game.nature={group,ecology,cleaners:bots.agents,waterMaterial:sea.waterMaterial,heightAt:sea.heightAt,stats:grove.stats,
       refresh(force=false){sea.update();grove.update(force);bots.update();streams?.();arcade?.();}};
     game.nature.refresh();
-    progress(1,'Coastline ready');
+    progress(1,'해안선 준비 완료');
   },
   lateUpdate(dt,game){game.nature?.refresh();}
 };

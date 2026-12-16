@@ -48,9 +48,9 @@ export function coastPrint(game) {
     }else if(t===4||t===5) {
       c.fillStyle=t===4?'#cf4736':'#1b6979';c.fillRect(0,0,512,512);
       c.fillStyle='#ffefd9';c.textAlign='center';
-      c.font='bold 60px Arial';c.fillText('PORT SOLANA',256,95);
+      c.font='bold 60px Arial';c.fillText('포트 솔라나',256,95);
       c.font='bold 268px Arial';c.fillText(t===4?'07':'12',256,346);
-      c.font='bold 58px Arial';c.fillText('OCEAN RESCUE',256,429);
+      c.font='bold 58px Arial';c.fillText('해양 구조',256,429);
       c.strokeStyle='#fdf3e8';c.lineWidth=9;c.strokeRect(20,20,472,472);
     }else if(t===6){
       c.fillStyle='#106b77';c.fillRect(18,18,476,476);
@@ -58,7 +58,7 @@ export function coastPrint(game) {
       c.fillText('STARLING',256,108);c.fillText('BEACH',256,177);
       c.fillStyle='#f5b452';c.beginPath();c.arc(256,287,81,Math.PI,TAU);c.fill();
       for(let i=0;i<3;i++)stroke(c,'#ffffec',10,89,294+i*19,238,271+i*19,423,294+i*19);
-      c.fillStyle='#f5f0e1';c.font='bold 37px Arial';c.fillText('KEEP DUNES WILD',256,422);
+      c.fillStyle='#f5f0e1';c.font='bold 37px Arial';c.fillText('모래언덕을 자연 그대로',256,422);
     }else if(t===9){
       c.fillStyle='#1e3e4b';c.fillRect(0,0,512,512);
       for(let i=0;i<512;i+=43)stroke(c,'#3e5966',2,0,i,512,i);
