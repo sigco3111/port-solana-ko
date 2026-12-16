@@ -7,17 +7,19 @@
 해안 도시 포트 솔라나를 배경으로 합니다. 보이는 모든 것(모델, 텍스처, 사운드)이 로딩 시점에 코드로
 생성됩니다. 다운로드되는 에셋이 없습니다.
 
+**▶ 한국어판 플레이:** https://sigco3111.github.io/port-solana-ko/
+
 **▶ 원작 플레이:** https://rezait00.github.io/port-solana/
 
 최신 데스크톱 Chrome 또는 Edge, 최근 세대 외장 GPU 권장. 첫 로딩은 도시 생성과 셰이더 컴파일로 약 25초 정도 걸립니다.
 
 ## 스크린샷
 
-| HUD (모바일) | 일시정지 메뉴 (모바일) | 로딩 화면 (모바일) |
+| 인게임 (모바일, Pages 라이브) | HUD (모바일) | 일시정지 메뉴 (모바일) |
 |---|---|---|
-| ![HUD](docs/screenshots/hud-mobile.png) | ![일시정지](docs/screenshots/pause-mobile.png) | ![로딩](docs/screenshots/loading-mobile.png) |
+| ![인게임](docs/screenshots/city-mobile.png) | ![HUD](docs/screenshots/hud-mobile.png) | ![일시정지](docs/screenshots/pause-mobile.png) |
 
-인게임 도시 전경 스크린샷은 GitHub Pages 배포 후 추가 예정입니다.
+인게임 스크린샷은 GitHub Pages 라이브 빌드에서 직접 캡처했습니다.
 
 ## 수록 내용
 
