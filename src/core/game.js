@@ -68,7 +68,7 @@ export function createGame(){
     },
     loading:{
       base:0,step:1,
-      progress(name,frac=0,label=name){
+      progress(name,frac=0,label=({city:'도시',buildings:'건물',env:'환경',nature:'자연',vehicles:'차량',characters:'캐릭터',materials:'재질',gameplay:'게임플레이',audio:'오디오',ui:'인터페이스',Lighting:'조명',Ready:'준비 완료'})[name]||name){
         const f=THREE.MathUtils.clamp(g.loading.base+g.loading.step*frac,0,1);
         document.querySelector('#loadline i').style.transform='scaleX('+f+')';
         document.querySelector('#stage').textContent=label;document.querySelector('#percent').textContent=Math.round(f*100)+'%';

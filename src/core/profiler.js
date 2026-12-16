@@ -49,7 +49,7 @@ export function createProfiler(g){
     profileShadows()
   });
   el.hidden=!g.params.perf;
-  g.debug.addToggle('Performance',()=>{el.hidden=!el.hidden;if(!el.hidden)tracker.enable()});
+  g.debug.addToggle('성능',()=>{el.hidden=!el.hidden;if(!el.hidden)tracker.enable()});
   return {
     begin(k){
       if(k==='scene')inScene=true;
