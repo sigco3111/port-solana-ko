@@ -225,7 +225,7 @@ export function createCrowd(game) {
     async init(){
       for(let i=0;i<4;i++){
         batches.push(batch(game,i%2===1,i));
-        game.loading.progress('characters',.35+.13*i,'Rehearsing the promenade');
+        game.loading.progress('characters',.35+.13*i,'산책로 리허설 중');
         await game.yieldFrame();
       }
     },

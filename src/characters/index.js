@@ -111,7 +111,7 @@ function bookmarks(game,{x,y,z}) {
 export default {
   name:'characters',
   async init(game) {
-    game.loading.progress('characters',.1,'Tailoring residents');
+    game.loading.progress('characters',.1,'주민 맞춤 제작 중');
     const api=game.characters={
       peds:[],create(o={}){return character(api,game,o);},
       material:wardrobe(game),
@@ -144,7 +144,7 @@ export default {
       const v=game.vehicles.spawn(game.params.vehicle,{position:[x,y,z],heading:spawn.heading});
       if(v)game.player.enterVehicle(v,true);
     }
-    game.loading.progress('characters',1,'Residents ready');
+    game.loading.progress('characters',1,'주민 준비 완료');
   },
   update(dt,game) {
     const api=game.characters;
