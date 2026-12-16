@@ -164,7 +164,7 @@ export default {
     group.name='Port Solana architecture';
     // The atmospheric shaft and the mechanical yoke read one azimuth.
     const api=game.buildings={game,group,aperture,tiles:[],footprints:[],gardens:[],skyGardens:[],skyBridges:[],transit:[],privatePads:[],vents:[],ruins:[],ruinVines:[],cafeSeats:[],surfaces:{},compact:true,stats:{bytes:0,peakBytes:0,gpuBytes:0,instances:0,lots:0}};
-    game.loading.progress('buildings',.01,'Surveying city lots');
+    game.loading.progress('buildings',.01,'도시 부지 측량 중');
     if(!game.city?.lots?.length)return;
     const buckets=new Map(),plans=[],parking=game.city.parkingSpots?.length??0;
     const lastByStreet=new Map();
@@ -247,7 +247,7 @@ export default {
       const t=api.tiles[i];
       bakeTile(api,upload,t);
       if(performance.now()-last>34){
-        game.loading.progress('buildings',.04+.91*i/api.tiles.length,'Raising the skyline');
+        game.loading.progress('buildings',.04+.91*i/api.tiles.length,'스카이라인 건설 중');
         await game.yieldFrame();last=performance.now();
       }
     }
@@ -268,7 +268,7 @@ export default {
       roofPorts:new Set(api.privatePads.filter(p=>!p.kind).map(p=>p.parcelId)).size,
       parking:(game.city.parkingSpots?.length??0)-parking,
       skyGardens:api.skyGardens.length,skyBridges:api.skyBridges.length,privatePads:api.privatePads.length,gardens:api.gardens.length,cafeSeats:api.cafeSeats.length,buildMs:Math.round(performance.now()-t0)});
-    game.loading.progress('buildings',1,'Architecture ready');
+    game.loading.progress('buildings',1,'건축 준비 완료');
   },
   lateUpdate(dt,g){const api=g.buildings;if(api?.sealed)stream(api,g.camera,dt);}
 };
