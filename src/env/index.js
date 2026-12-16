@@ -349,10 +349,10 @@ function createEnvironment(game) {
 export default {
   name: 'env',
   async init(game) {
-    game.loading.progress('env', 0, 'Calibrating daylight');
+    game.loading.progress('env', 0, '일광 조정 중');
     game.env = createEnvironment(game);
     addShots(game.debug);
-    game.loading.progress('env', 1, 'Sky and weather');
+    game.loading.progress('env', 1, '하늘과 날씨');
   },
   update(dt, game) { game.env.advance(dt); },
 };
