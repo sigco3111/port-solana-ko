@@ -72,7 +72,7 @@ function install(game) {
 export default {
   name:'audio',
   async init(game) {
-    game.loading.progress('audio',.1,'Checking reception');
+    game.loading.progress('audio',.1,'수신 상태 확인 중');
     // AudioBuffers are context-independent. Print them during load so the
     // first car and first station switch don't stall the animation frame.
     if(window.OfflineAudioContext) {
@@ -82,14 +82,14 @@ export default {
         for(const _ of work){
           n++;
           if(performance.now()-batch<9)continue;
-          game.loading.progress('audio',Math.min(.94,.1+n/143),'Synchronizing channels');
+          game.loading.progress('audio',Math.min(.94,.1+n/143),'채널 동기화 중');
           await game.yieldFrame();batch=performance.now();
         }
       }
     }
     preparePlaces(game);
     game.audio=install(game);
-    game.loading.progress('audio',1,'On air');
+    game.loading.progress('audio',1,'방송 중');
   },
   update(dt,game){game.audio.tick(dt)}
 };

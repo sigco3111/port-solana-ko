@@ -3,10 +3,10 @@ import {say} from './vocal.js';
 import {sampler} from './instruments.js';
 
 export const stations = [
-  {name:'Apogee',frequency:'01',genre:'Orbital lullaby',dj:'Lumi',host:'AI',bpm:96,root:36,color:'#c3e6ff'},
-  {name:'The Weave',frequency:'02',genre:'Choral current',dj:'Confluence',host:'AI',bpm:112,root:34,color:'#ffce94'},
-  {name:'Hadal Blue',frequency:'03',genre:'Abyssal pressure',dj:'Pelagic',host:'AI',bpm:137,root:31,color:'#93ead4'},
-  {name:'Moss Radio',frequency:'04',genre:'Machine folk',dj:'Luz',host:'Human pirate',bpm:104,root:35,color:'#ffd299'}
+  {name:'아포지',frequency:'01',genre:'궤도 자장가',dj:'루미',host:'AI',bpm:96,root:36,color:'#c3e6ff'},
+  {name:'더 위브',frequency:'02',genre:'합창의 흐름',dj:'컨플루언스',host:'AI',bpm:112,root:34,color:'#ffce94'},
+  {name:'하달 블루',frequency:'03',genre:'심해의 압력',dj:'펠라직',host:'AI',bpm:137,root:31,color:'#93ead4'},
+  {name:'모스 라디오',frequency:'04',genre:'기계 포크',dj:'루즈',host:'인간 해적',bpm:104,root:35,color:'#ffd299'}
 ];
 const changes=[
  [[0,7,-2,3],[-4,5,0,7],[0,3,7,5],[5,3,-2,0]],

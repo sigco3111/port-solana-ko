@@ -89,16 +89,19 @@ const headers={
 };
 const lengths={a:15,ae:14,aw:14,u:13,o:14,e:13,i:13,ih:8,uh:8,er:11,l:9,ng:9,sh:11,s:10,t:6,g:5,d:5,b:5,k:7,p:7};
 const vowelUnit=/^(a|ae|aw|u|o|e|i|ih|uh|er)$/;
-for(const {text,id} of proclamations.slice(5)){
-  const phones=headers[text]?.split(' ');
-  if(!phones)continue;
+// Korean edition: the headers table stays in the original English order, so
+// match it to proclamations by position instead of by the translated text.
+const headerScores=Object.values(headers);
+proclamations.slice(5).forEach(({id},i)=>{
+  const phones=headerScores[i]?.split(' ');
+  if(!phones)return;
   phrase[id+5]=phones.map((p,i)=>{
     if(p==='/')return '_5';
     const off=vowelUnit.test(p)&&vowelUnit.test(phones[i-1]);
     const sustain=i>phones.length-4&&vowelUnit.test(p)&&!off;
     return p+(off?6:(lengths[p]||7)+(sustain?4:0));
   }).join(' ');
-}
+});
 export const headlineVoice=id=>Number.isInteger(id)&&id>=0&&id<proclamations.length?(id<5?id:id+5):9;
 
 // New facade copy can land before its pronunciation has been scored.
